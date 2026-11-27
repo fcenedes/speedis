@@ -10,8 +10,7 @@ use std::{
 
 use anyhow::{Context, Result};
 use redis::{
-    ConnectionAddr, ConnectionInfo, FromRedisValue, IntoConnectionInfo, ProtocolVersion,
-    RedisConnectionInfo,
+    ConnectionAddr, FromRedisValue, IntoConnectionInfo, ProtocolVersion, RedisConnectionInfo,
     aio::{ConnectionLike, ConnectionManager, ConnectionManagerConfig},
 };
 use serde_json::Value;
@@ -31,7 +30,7 @@ struct Connections {
 
 pub(crate) fn client(options: &Value) -> Result<redis::Client> {
     let socket = &options["socket"];
-    let mut info = if let Some(url) = options["url"].as_str() {
+    let info = if let Some(url) = options["url"].as_str() {
         url.into_connection_info().context("Invalid Redis URL")?
     } else {
         let host = socket["host"].as_str().unwrap_or("127.0.0.1").to_owned();
@@ -48,18 +47,21 @@ pub(crate) fn client(options: &Value) -> Result<redis::Client> {
         } else {
             ConnectionAddr::Tcp(host, port)
         };
-        ConnectionInfo {
-            addr,
-            redis: RedisConnectionInfo {
-                db: options["database"].as_i64().unwrap_or_default(),
-                username: options["username"].as_str().map(str::to_owned),
-                password: options["password"].as_str().map(str::to_owned),
-                ..Default::default()
-            },
+        let mut settings =
+            RedisConnectionInfo::default().set_db(options["database"].as_i64().unwrap_or_default());
+        if let Some(username) = options["username"].as_str() {
+            settings = settings.set_username(username);
         }
+        if let Some(password) = options["password"].as_str() {
+            settings = settings.set_password(password);
+        }
+        addr.into_connection_info()?.set_redis_settings(settings)
     };
-    info.redis.protocol = ProtocolVersion::RESP3;
-    Ok(redis::Client::open(info)?)
+    let settings = info
+        .redis_settings()
+        .clone()
+        .set_protocol(ProtocolVersion::RESP3);
+    Ok(redis::Client::open(info.set_redis_settings(settings))?)
 }
 
 impl Store {
@@ -70,9 +72,9 @@ impl Store {
         read_connections: NonZeroUsize,
     ) -> Result<Self> {
         let mut options =
-            ConnectionManagerConfig::new().set_connection_timeout(Duration::from_secs(5));
+            ConnectionManagerConfig::new().set_connection_timeout(Some(Duration::from_secs(5)));
         if let Some(timeout) = timeout.filter(|timeout| *timeout > 0) {
-            options = options.set_response_timeout(Duration::from_millis(timeout as u64));
+            options = options.set_response_timeout(Some(Duration::from_millis(timeout as u64)));
         }
         let mut readers = Vec::with_capacity(read_connections.get());
         for _ in 0..read_connections.get() {

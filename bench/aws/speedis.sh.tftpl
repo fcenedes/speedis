@@ -109,6 +109,7 @@ def cpu(path):
 tools = Path("/opt/speedis-tools")
 path = tools / "results.json"
 data = json.loads(path.read_text())
+data["versions"]["redis_rs"] = output("cargo", "tree", "--locked", "-p", "redis", "--depth", "0").split()[1].removeprefix("v")
 before = cpu(tools / "cpu-before.txt")
 after = cpu(tools / "cpu-after.txt")
 total_ticks = sum(after[:8]) - sum(before[:8])
