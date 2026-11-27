@@ -42,16 +42,56 @@ lscpu
 rustc -vV
 node --version
 curl --version | head -2
-head -1 /proc/stat >/opt/speedis-tools/cpu-before.txt
+echo 'SPEEDIS_PHASE compiling-native-release'
 export RUSTFLAGS="-C target-cpu=native"
-python3 -u bench/compare.py --node "$(command -v node)" \
-    --protocols http1 https1 https2 --redis-cli valkey-cli \
-    --redis-url 'redis://${redis_address}:6379' --output /opt/speedis-tools/results.json
-echo 'SPEEDIS_PHASE validating-native-build'
-cpu_path=/opt/speedis-tools/cpu-after.txt
-head -1 /proc/stat >"$cpu_path"
-python3 - <<'PY'
+cargo build --release --locked --bins
+python3 - <<'PYBUILD'
 import hashlib
+import json
+from pathlib import Path
+import subprocess
+
+def output(*args):
+    return subprocess.check_output(args, text=True).strip()
+
+flags = ["-C", "target-cpu=native"]
+fingerprints = {}
+binaries = {}
+for name in ("speedis", "speedis-mocks"):
+    target = Path("target/release") / name
+    release = Path("target/release")
+    matches = [
+        *release.glob(f".fingerprint/speedis-*/bin-{name}.json"),
+        *release.glob(f"build/speedis/*/fingerprint/bin-{name}.json"),
+    ]
+    assert len(matches) == 1
+    fingerprint = json.loads(matches[0].read_text())
+    assert fingerprint["rustflags"] == flags, fingerprint["rustflags"]
+    fingerprints[name] = fingerprint["rustflags"]
+    binaries[name] = {
+        "sha256": hashlib.sha256(target.read_bytes()).hexdigest(),
+        "format": output("file", "-b", str(target)),
+    }
+cfg = output("rustc", "--print", "cfg", "-C", "opt-level=3", *flags)
+assert "debug_assertions" not in cfg.splitlines()
+build = {
+    "git_commit": output("git", "rev-parse", "HEAD"),
+    "command": "RUSTFLAGS='-C target-cpu=native' cargo build --release --locked --bins",
+    "cargo_fingerprint_rustflags": fingerprints,
+    "binaries": binaries,
+}
+Path("/opt/speedis-tools/rust-build.json").write_text(json.dumps(build))
+print("Native compiler flags verified from Cargo fingerprints for both release binaries")
+PYBUILD
+
+echo 'SPEEDIS_PHASE benchmarking'
+head -1 /proc/stat >/opt/speedis-tools/cpu-before.txt
+python3 -u bench/compare.py --node "$(command -v node)" \
+    --protocols https2 https1 http1 --redis-cli valkey-cli \
+    --redis-url 'redis://${redis_address}:6379' --output /opt/speedis-tools/results.json
+echo 'SPEEDIS_PHASE exporting-results'
+head -1 /proc/stat >/opt/speedis-tools/cpu-after.txt
+python3 - <<'PY'
 import json
 from pathlib import Path
 import subprocess
@@ -65,22 +105,6 @@ def cpu(path):
 tools = Path("/opt/speedis-tools")
 path = tools / "results.json"
 data = json.loads(path.read_text())
-flags = ["-C", "target-cpu=native"]
-fingerprints = {}
-binaries = {}
-for name in ("speedis", "speedis-mocks"):
-    target = Path("target/release") / name
-    matches = list(Path("target/release/.fingerprint").glob(f"speedis-*/bin-{name}.json"))
-    assert len(matches) == 1
-    fingerprint = json.loads(matches[0].read_text())
-    assert fingerprint["rustflags"] == flags, fingerprint["rustflags"]
-    fingerprints[name] = fingerprint["rustflags"]
-    binaries[name] = {
-        "sha256": hashlib.sha256(target.read_bytes()).hexdigest(),
-        "format": output("file", "-b", str(target)),
-    }
-cfg = output("rustc", "--print", "cfg", "-C", "opt-level=3", *flags)
-assert "debug_assertions" not in cfg.splitlines()
 before = cpu(tools / "cpu-before.txt")
 after = cpu(tools / "cpu-after.txt")
 total_ticks = sum(after[:8]) - sum(before[:8])
@@ -102,19 +126,13 @@ data["environment"] = {
     "whole_run_cpu_steal_ticks": steal_ticks,
     "whole_run_cpu_ticks": total_ticks,
 }
-data["rust_build"] = {
-    "git_commit": output("git", "rev-parse", "HEAD"),
-    "command": "RUSTFLAGS='-C target-cpu=native' cargo build --release --locked --bins",
-    "cargo_fingerprint_rustflags": fingerprints,
-    "binaries": binaries,
-}
+data["rust_build"] = json.loads((tools / "rust-build.json").read_text())
 # Keep the per-sample metrics below the EC2 serial console size limit.
 columns = ("summary", "latencyPercentiles", "statusCodeDistribution", "errorDistribution")
 for row in data["results"]:
     for sample in row["samples"]:
         sample["oha"] = {key: sample["oha"][key] for key in columns}
 path.write_text(json.dumps(data, indent=2) + "\n")
-print("Native compiler flags verified from Cargo fingerprints for both release binaries")
 PY
 {
     printf '\nSPEEDIS_RESULTS_BEGIN\n'
