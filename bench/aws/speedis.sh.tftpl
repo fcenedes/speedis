@@ -11,7 +11,7 @@ trap finish EXIT
 trap 'echo "SPEEDIS_ERROR at line $LINENO"' ERR
 
 echo 'SPEEDIS_PHASE provisioning'
-dnf -q -y install git gcc openssl-devel pkgconf-pkg-config python3 tar gzip xz file valkey
+dnf -q -y install git gcc libatomic openssl openssl-devel pkgconf-pkg-config python3 tar gzip xz file valkey
 if ! curl --version | grep -q HTTP2; then
     dnf -q -y swap curl-minimal curl
 fi
@@ -116,6 +116,8 @@ for row in data["results"]:
 path.write_text(json.dumps(data, indent=2) + "\n")
 print("Native compiler flags verified from Cargo fingerprints for both release binaries")
 PY
-printf '\nSPEEDIS_RESULTS_BEGIN\n'
-gzip -c /opt/speedis-tools/results.json | base64 -w 150 | sed 's/^/SPEEDIS_DATA /'
-printf 'SPEEDIS_RESULTS_END\n'
+{
+    printf '\nSPEEDIS_RESULTS_BEGIN\n'
+    gzip -c /opt/speedis-tools/results.json | base64 -w 150 | sed 's/^/SPEEDIS_DATA /'
+    printf 'SPEEDIS_RESULTS_END\n'
+} >/dev/ttyS0

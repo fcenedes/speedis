@@ -22,7 +22,7 @@ def output(*args):
 def console(region, instance):
     result = json.loads(output("aws", "ec2", "get-console-output", "--region", region,
                                "--instance-id", instance, "--latest", "--output", "json"))
-    raw = result.get("Output", "")
+    raw = result.get("Output") or ""
     try:
         return base64.b64decode(raw, validate=True).decode("utf-8", errors="replace")
     except ValueError:
@@ -33,8 +33,8 @@ def results(log):
     match = re.search(r"SPEEDIS_RESULTS_BEGIN(.*?)SPEEDIS_RESULTS_END", log, re.S)
     if not match:
         return None
-    chunks = re.findall(r"SPEEDIS_DATA ([A-Za-z0-9+/=]+)", match[1])
-    return json.loads(gzip.decompress(base64.b64decode("".join(chunks), validate=True)))
+    lines = re.findall(r"^SPEEDIS_DATA ([A-Za-z0-9+/=]+)\r?$", match[1], re.M)
+    return json.loads(gzip.decompress(base64.b64decode("".join(lines), validate=True)))
 
 
 def main():
