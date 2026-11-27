@@ -1,4 +1,5 @@
 use std::{
+    borrow::Cow,
     collections::HashMap,
     sync::{Arc, LazyLock, Mutex},
     time::{Duration, SystemTime, UNIX_EPOCH},
@@ -6,6 +7,7 @@ use std::{
 
 use anyhow::{Context, Result, ensure};
 use axum::http::{HeaderMap, HeaderName, HeaderValue, Method, StatusCode, header};
+use bytes::Bytes;
 use icu_collator::{Collator, CollatorBorrowed, options::CollatorOptions};
 use regress::Regex;
 use serde::{Deserialize, Serialize};
@@ -75,7 +77,8 @@ impl Rule {
 struct Document<'a> {
     status_code: u16,
     headers: Map<String, Value>,
-    body: std::borrow::Cow<'a, str>,
+    #[serde(borrow)]
+    body: Cow<'a, str>,
     request_time: i64,
     response_time: i64,
     #[serde(default)]
@@ -278,10 +281,16 @@ impl Cache {
             return Ok(reply);
         }
         let cached = read(site, store, key, &request.path).await;
-        if let Some(entry) = cached.as_ref()
-            && entry.fresh(&controls)
+        if let Some(age) = cached
+            .as_ref()
+            .and_then(|entry| entry.reusable_age(&controls))
+            && let Some(entry) = cached
         {
-            return Ok(conditional(site, request, cached_hit(entry, site)));
+            return Ok(conditional(
+                site,
+                request,
+                cached_hit(entry, site, age, "CACHE_HIT"),
+            ));
         }
         if controls.contains_key("only-if-cached") {
             let mut reply = Reply::empty(StatusCode::GATEWAY_TIMEOUT);
@@ -370,13 +379,15 @@ impl Cache {
                         // A different instance may have completed between our initial
                         // cache read and lock acquisition.
                         cached = read(site, store, key, &request.path).await.or(cached);
-                        if let Some(entry) = cached.as_ref()
-                            && entry.fresh(&controls)
+                        if let Some(age) = cached
+                            .as_ref()
+                            .and_then(|entry| entry.reusable_age(&controls))
+                            && let Some(entry) = cached
                         {
                             if let Some(lease) = &lease {
                                 let _ = store.release(&lease.key, &lease.token).await;
                             }
-                            return cached_hit(entry, site);
+                            return cached_hit(entry, site, age, "CACHE_HIT");
                         }
                         break;
                     }
@@ -398,10 +409,12 @@ impl Cache {
                     ))
                     .await;
                     cached = read(site, store, key, &request.path).await.or(cached);
-                    if let Some(entry) = cached.as_ref()
-                        && entry.fresh(&controls)
+                    if let Some(age) = cached
+                        .as_ref()
+                        .and_then(|entry| entry.reusable_age(&controls))
+                        && let Some(entry) = cached
                     {
-                        return cached_hit(entry, site);
+                        return cached_hit(entry, site, age, "CACHE_HIT");
                     }
                 }
             }
@@ -437,20 +450,20 @@ impl Cache {
                 .await
             }
             Err(failure) => {
-                if let Some(entry) = cached.as_ref().filter(|entry| {
+                let had_cached_entry = cached.is_some();
+                if let Some(entry) = cached.filter(|entry| {
                     let directives = directives(&entry.reply.headers);
                     !directives.contains_key("must-revalidate")
                         && !directives.contains_key("proxy-revalidate")
                 }) {
-                    let mut reply = cached_hit(entry, site);
-                    reply.tag("CACHE_HIT_NOT_REVALIDATED_STALE", &site.hostname);
-                    reply
+                    let age = entry.age();
+                    cached_hit(entry, site, age, "CACHE_HIT_NOT_REVALIDATED_STALE")
                 } else {
                     let mut reply = Reply::empty(failure.status);
                     if let Some(retry) = failure.retry_after {
                         reply.headers.insert(header::RETRY_AFTER, retry);
                     }
-                    let status = if cached.is_some() {
+                    let status = if had_cached_entry {
                         "CACHE_HIT_NOT_REVALIDATED"
                     } else {
                         "CACHE_FAILED_MISS"
@@ -588,7 +601,7 @@ async fn read(site: &Site, store: &Store, key: &str, path: &str) -> Option<Entry
         let Some(raw) = store.json_get(key).await? else {
             return Ok(None);
         };
-        let mut entry = Entry::decode(&raw)?;
+        let mut entry = Entry::decode(raw)?;
         site.bff.apply(
             Phase::CacheResponse,
             path,
@@ -645,32 +658,30 @@ async fn write(
 }
 
 impl Entry {
-    fn decode(raw: &[u8]) -> Result<Self> {
-        let doc: Document<'_> = serde_json::from_slice(raw)?;
+    fn decode(raw: Vec<u8>) -> Result<Self> {
+        let raw = Bytes::from(raw);
+        let doc: Document<'_> = serde_json::from_slice(&raw)?;
+        let body = match doc.body {
+            Cow::Borrowed(body) => raw.slice_ref(body.as_bytes()),
+            Cow::Owned(body) => Bytes::from(body),
+        };
         let mut headers = HeaderMap::new();
         for (name, value) in doc.headers {
             let name = HeaderName::from_bytes(name.as_bytes())?;
-            let items = value
-                .as_array()
-                .map_or(std::slice::from_ref(&value), Vec::as_slice);
-            for item in items {
-                let bytes = if let Some(text) = item.as_str() {
-                    text.chars()
-                        .map(|char| u8::try_from(u32::from(char)))
-                        .collect::<Result<Vec<_>, _>>()?
-                } else if item.is_number() || item.is_boolean() {
-                    item.to_string().into_bytes()
-                } else {
-                    continue;
-                };
-                headers.append(name.clone(), HeaderValue::from_bytes(&bytes)?);
+            match value {
+                Value::Array(items) => {
+                    for item in items {
+                        append_legacy_header(&mut headers, &name, item)?;
+                    }
+                }
+                item => append_legacy_header(&mut headers, &name, item)?,
             }
         }
         Ok(Self {
             reply: Reply {
                 status: StatusCode::from_u16(doc.status_code)?,
                 headers,
-                body: doc.body.into_owned().into(),
+                body,
             },
             request_time: doc.request_time,
             response_time: doc.response_time,
@@ -728,13 +739,13 @@ impl Entry {
             .max(0)
     }
 
-    fn fresh(&self, request: &Directives) -> bool {
+    fn reusable_age(&self, request: &Directives) -> Option<i64> {
         let controls = directives(&self.reply.headers);
         if request.contains_key("no-cache")
             || unqualified(&controls, "no-cache")
             || self.reply.headers.contains_key(header::VARY)
         {
-            return false;
+            return None;
         }
         let lifetime = seconds(&controls, "s-maxage")
             .or_else(|| seconds(&controls, "max-age"))
@@ -755,11 +766,12 @@ impl Entry {
                 || seconds(request, "max-stale")
                     .is_some_and(|max| remaining.saturating_neg() <= max))
         {
-            return true;
+            return Some(age);
         }
-        remaining >= 0
+        (remaining >= 0
             && seconds(request, "max-age").is_none_or(|max| age <= max)
-            && seconds(request, "min-fresh").is_none_or(|min| remaining >= min)
+            && seconds(request, "min-fresh").is_none_or(|min| remaining >= min))
+        .then_some(age)
     }
 
     fn validation(&self) -> Option<(HeaderName, HeaderValue)> {
@@ -775,10 +787,25 @@ impl Entry {
     }
 }
 
-fn cached_hit(cached: &Entry, site: &Site) -> Reply {
-    let mut reply = cached.reply.clone();
-    reply.tag("CACHE_HIT", &site.hostname);
-    if let Ok(age) = HeaderValue::from_str(&cached.age().to_string()) {
+fn append_legacy_header(headers: &mut HeaderMap, name: &HeaderName, item: Value) -> Result<()> {
+    let bytes = match item {
+        Value::String(text) if text.is_ascii() => Bytes::from(text),
+        Value::String(text) => text
+            .chars()
+            .map(|char| u8::try_from(u32::from(char)))
+            .collect::<Result<Vec<_>, _>>()?
+            .into(),
+        Value::Number(_) | Value::Bool(_) => Bytes::from(item.to_string()),
+        _ => return Ok(()),
+    };
+    headers.append(name.clone(), HeaderValue::from_maybe_shared(bytes)?);
+    Ok(())
+}
+
+fn cached_hit(cached: Entry, site: &Site, age: i64, status: &str) -> Reply {
+    let mut reply = cached.reply;
+    reply.tag(status, &site.hostname);
+    if let Ok(age) = HeaderValue::from_str(&age.to_string()) {
         reply.headers.insert(header::AGE, age);
     }
     reply
@@ -931,4 +958,37 @@ fn storable(
             || reply.headers.contains_key(header::EXPIRES)
             || controls.contains_key("max-age")
             || controls.contains_key("s-maxage"))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::Entry;
+
+    #[test]
+    fn unescaped_legacy_body_uses_redis_buffer() {
+        let raw = br#"{"statusCode":200,"headers":{},"body":"warm payload","requestTime":0,"responseTime":0}"#.to_vec();
+        let offset = std::str::from_utf8(&raw)
+            .unwrap()
+            .find("warm payload")
+            .unwrap();
+        let original_body = raw[offset..].as_ptr();
+        let entry = Entry::decode(raw).unwrap();
+        assert_eq!(entry.reply.body.as_ref(), b"warm payload");
+        assert_eq!(entry.reply.body.as_ptr(), original_body);
+    }
+
+    #[test]
+    fn escaped_legacy_body_and_multi_value_headers_decode() {
+        let raw = br#"{"statusCode":200,"headers":{"x-legacy":["plain","\u00e9"]},"body":"{\"name\":\"test\"}","requestTime":0,"responseTime":0}"#.to_vec();
+        let entry = Entry::decode(raw).unwrap();
+        assert_eq!(entry.reply.body.as_ref(), br#"{"name":"test"}"#);
+        let headers: Vec<_> = entry
+            .reply
+            .headers
+            .get_all("x-legacy")
+            .iter()
+            .map(|value| value.as_bytes())
+            .collect();
+        assert_eq!(headers, [b"plain".as_slice(), &[0xe9]]);
+    }
 }
