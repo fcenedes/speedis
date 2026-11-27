@@ -8,6 +8,7 @@ import os
 import platform
 from pathlib import Path
 import re
+import secrets
 import shutil
 import signal
 import socket
@@ -16,6 +17,7 @@ import subprocess
 import tempfile
 import time
 import urllib.request
+from urllib.parse import urlsplit
 
 
 BASELINE = "e7a522a92516ec9a5a7edf99b3733564b3559458"
@@ -23,6 +25,7 @@ ROOT = Path(__file__).resolve().parent.parent
 REDIS_IMAGE = "redis:8.4.3-alpine"
 CACHE_HEADER = "public, max-age=300"
 CANDIDATES = ("javascript", "rust")
+PROTOCOLS = ("http1", "https1", "https2")
 
 
 def run(args, **kwargs):
@@ -74,33 +77,76 @@ def app(cmd, working_dir, log, **extra_env):
                 proc.wait()
 
 
+class RedisFixture:
+    def __init__(self, url, cli, container=None):
+        self.url = url
+        self.cli = cli
+        self.container = container
+        self.namespace = f"speedis-bench-{secrets.token_hex(8)}"
+
+    def count(self):
+        return int(output(*self.cli, "DBSIZE"))
+
+    def clear(self):
+        if self.container:
+            output(*self.cli, "FLUSHDB")
+            return
+        keys = output(*self.cli, "--scan", "--pattern", f"{self.namespace}:*").splitlines()
+        if not keys:
+            return
+        commands = []
+        for start in range(0, len(keys), 500):
+            args = [b"UNLINK", *(key.encode() for key in keys[start:start + 500])]
+            commands.append(f"*{len(args)}\r\n".encode() + b"".join(
+                f"${len(arg)}\r\n".encode() + arg + b"\r\n" for arg in args))
+        response = run([*self.cli, "--pipe"], input=b"".join(commands), capture_output=True)
+        if b"errors: 0," not in response.stdout:
+            raise RuntimeError("Failed to clear benchmark keys from Redis")
+
+
 @contextlib.contextmanager
-def redis():
+def redis(redis_url, redis_cli):
+    if redis_url:
+        fixture = RedisFixture(redis_url, [redis_cli, "-u", redis_url, "--raw"])
+        try:
+            yield fixture
+        finally:
+            fixture.clear()
+        return
+
     container = output("docker", "run", "--rm", "-d", "-p", "127.0.0.1::6379", REDIS_IMAGE,
                        "redis-server", "--save", "", "--appendonly", "no")
     try:
         published = output("docker", "port", container, "6379/tcp").splitlines()[0]
         cache_port = int(published.rsplit(":", 1)[1])
-        ready(lambda: redis_ping(container))
-        result = output("docker", "exec", container, "redis-cli", "JSON.SET", "probe", "$", "{}")
-        if result != "OK":
-            raise RuntimeError(f"RedisJSON unavailable in {REDIS_IMAGE}: {result}")
-        yield cache_port, container
+        yield RedisFixture(f"redis://127.0.0.1:{cache_port}",
+                           ["docker", "exec", container, "redis-cli", "--raw"], container)
     finally:
         subprocess.run(["docker", "stop", "-t", "1", container], stdout=subprocess.DEVNULL,
                        check=False)
 
 
-def redis_cmd(container, *args):
-    return output("docker", "exec", container, "redis-cli", "--raw", *args)
-
-
-def redis_ping(container):
-    if redis_cmd(container, "PING") != "PONG":
+def verify_redis(fixture):
+    if output(*fixture.cli, "PING") != "PONG":
         raise ValueError("Redis is starting")
+    key = f"{fixture.namespace}:probe"
+    if output(*fixture.cli, "JSON.SET", key, "$", "{}") != "OK":
+        raise RuntimeError("RedisJSON is unavailable at the benchmark endpoint")
+    output(*fixture.cli, "UNLINK", key)
 
 
-def request(url):
+def request(url, protocol, tls):
+    if protocol != "http1":
+        version = "--http2" if protocol == "https2" else "--http1.1"
+        response = output("curl", "--silent", "--show-error", "--fail", "--max-time", "2",
+                          version, "--cacert", tls["ca"], "--dump-header", "-",
+                          "-H", f"X-Mocks-Cache-Control: {CACHE_HEADER}", url)
+        headers, body = response.split("\n\n", 1)
+        expected = "HTTP/2 " if protocol == "https2" else "HTTP/1.1 "
+        if not headers.startswith(expected):
+            raise RuntimeError(f"Expected {expected.strip()} for {protocol}")
+        tag = re.search(r"^x-speedis-cache-status: ([^ ]+) from ", headers, re.I | re.M)
+        return (tag[1] if tag else ""), body
     req = urllib.request.Request(url, headers={"X-Mocks-Cache-Control": CACHE_HEADER})
     with urllib.request.urlopen(req, timeout=1) as response:
         return response.headers.get("x-speedis-cache-status", "").split(" from ")[0], response.read()
@@ -114,17 +160,41 @@ def upstream_requests(origin):
     return int(match[1])
 
 
-def config(working_dir, proxy, metrics, workers, origin, cache):
+def certificates(scratch):
+    ca = scratch / "ca.pem"
+    ca_key = scratch / "ca.key"
+    key = scratch / "server.key"
+    csr = scratch / "server.csr"
+    cert = scratch / "server.pem"
+    extensions = scratch / "server.ext"
+    extensions.write_text("subjectAltName=IP:127.0.0.1\nextendedKeyUsage=serverAuth\n")
+    common = ["-newkey", "ec", "-pkeyopt", "ec_paramgen_curve:P-256", "-nodes"]
+    run(["openssl", "req", "-x509", "-days", "1", *common,
+         "-subj", "/CN=Speedis Benchmark CA", "-keyout", ca_key, "-out", ca],
+        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    run(["openssl", "req", "-new", *common, "-subj", "/CN=127.0.0.1",
+         "-keyout", key, "-out", csr], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    run(["openssl", "x509", "-req", "-days", "1", "-in", csr, "-CA", ca,
+         "-CAkey", ca_key, "-set_serial", "1", "-extfile", extensions, "-out", cert],
+        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    return {"ca": ca, "cert": cert.read_text(), "key": key.read_text()}
+
+
+def config(working_dir, proxy, metrics, workers, origin, cache, protocol, tls):
     conf = working_dir / "conf"
     origins = conf / "bench"
     origins.mkdir(parents=True, exist_ok=True)
+    listener = {"logger": False, "disableRequestLogging": True}
+    if protocol != "http1":
+        listener["http2"] = protocol == "https2"
+        listener["https"] = {"cert": tls["cert"], "key": tls["key"]}
     (conf / "speedis.json").write_text(json.dumps({
         "port": proxy, "metricServerPort": metrics, "maxNumberOfWorkers": workers,
-        "metricServerLogLevel": "warn", "fastify": {"logger": False, "disableRequestLogging": True},
+        "metricServerLogLevel": "warn", "fastify": listener,
         "localOriginsConfigs": str(origins),
     }))
     (origins / "benchmark.json").write_text(json.dumps({
-        "id": "benchmark",
+        "id": cache.namespace,
         "prefix": "/bench",
         "origin": {
             "http1xOptions": {"host": "127.0.0.1", "port": origin},
@@ -135,26 +205,32 @@ def config(working_dir, proxy, metrics, workers, origin, cache):
             "defaultCacheSettings": {"methods": ["GET"], "ttl": 300},
             "cacheables": [{"urlPattern": "/mocks/public/items/(warm|miss)-"}],
         },
-        "redis": {"redisOptions": {"url": f"redis://127.0.0.1:{cache}"}, "redisTimeout": 2500},
+        "redis": {"redisOptions": {"url": cache.url}, "redisTimeout": 2500},
     }))
 
 
-def measure(args, base, origin, container, case, nonce):
+def measure(args, base, origin, cache, case, nonce, protocol, tls):
     pattern = f"{base}/mocks/public/items/{case}-{nonce}"
-    command = ["oha", "-z", f"{args.seconds}s", "-c", str(args.connections), "-w", "-r", "0",
+    command = ["oha", "-z", f"{args.seconds}s", "-c", str(args.connections), "-w",
                "-t", "4s", "--no-tui", "--output-format", "json",
                "-H", f"X-Mocks-Cache-Control: {CACHE_HEADER}"]
+    if protocol == "https2":
+        command.extend(["--http-version", "2", "-p", "1"])
+    else:
+        command.extend(["--http-version", "1.1", "-r", "0"])
+    if protocol != "http1":
+        command.extend(["--cacert", tls["ca"]])
     if case == "miss":
         pattern += "-[0-9a-f]{16}"
         command.append("--rand-regex-url")
     before = upstream_requests(origin)
-    keys_before = int(redis_cmd(container, "DBSIZE"))
+    keys_before = cache.count()
     sample = json.loads(output(*command, pattern))
     statuses = sample["statusCodeDistribution"]
     counts = statuses.get("200", 0)
     errors = sample["errorDistribution"]
     distance = upstream_requests(origin) - before
-    writes = int(redis_cmd(container, "DBSIZE")) - keys_before
+    writes = cache.count() - keys_before
     if not counts or set(statuses) != {"200"} or errors:
         raise RuntimeError(f"{case}: HTTP statuses {statuses}, request errors {errors}")
     if distance != (0 if case == "warm" else counts):
@@ -164,10 +240,10 @@ def measure(args, base, origin, container, case, nonce):
     return {"upstream": distance, "redis_keys_added": writes, "oha": sample}
 
 
-def check_origin(base, nonce):
+def check_origin(base, nonce, protocol, tls):
     def check(case, expected):
         id_ = f"{case}-{nonce}-check"
-        tag, body = request(f"{base}/mocks/public/items/{id_}")
+        tag, body = request(f"{base}/mocks/public/items/{id_}", protocol, tls)
         if tag != expected or json.loads(body) != {"id": id_, "name": f"Item {id_}"}:
             raise RuntimeError(f"Unexpected {case} response ({tag}): {body!r}")
 
@@ -178,14 +254,46 @@ def check_origin(base, nonce):
 
 
 def report(samples):
-    print("workers scenario implementation rps p50_ms p95_ms p99_ms")
-    for (workers, case, candidate), group in sorted(samples.items()):
+    print("protocol workers scenario implementation rps p50_ms p95_ms p99_ms")
+    for (protocol, workers, case, candidate), group in sorted(samples.items()):
         stats = [sample["oha"] for sample in group]
         rps = statistics.median(row["summary"]["requestsPerSec"] for row in stats)
         ms = [1000 * statistics.median(row["latencyPercentiles"][p] for row in stats)
               for p in ("p50", "p95", "p99")]
-        print(f"{workers:7} {case:8} {candidate:14} {rps:7.0f} "
+        print(f"{protocol:8} {workers:7} {case:8} {candidate:14} {rps:7.0f} "
               + " ".join(f"{value:8.2f}" for value in ms))
+
+
+def benchmark(args, js, rust, scratch, cache, origin, tls):
+    rust_dir = scratch / "rust"
+    rust_dir.mkdir()
+    proxy, metrics = port(), port()
+    samples = {}
+    for protocol in args.protocols:
+        scheme = "http" if protocol == "http1" else "https"
+        base = f"{scheme}://127.0.0.1:{proxy}/bench"
+        for workers in args.workers:
+            for working_dir in (js, rust_dir):
+                config(working_dir, proxy, metrics, workers, origin, cache, protocol, tls)
+            for trial in range(1, args.rounds + 1):
+                order = CANDIDATES if trial % 2 else CANDIDATES[::-1]
+                for candidate in order:
+                    cache.clear()
+                    cwd = js if candidate == "javascript" else rust_dir
+                    cmd = [args.node, "src/index.js"] if candidate == "javascript" else [rust / "speedis"]
+                    with app(cmd, cwd, scratch / f"{candidate}.log", SPEEDIS_BIND="127.0.0.1",
+                             NODE_ENV="production", RUST_LOG="warn") as proc:
+                        ready(lambda: request(f"{base}/mocks/public/items/forward-ready", protocol, tls), proc)
+                        nonce = f"{workers}-{trial}-{order.index(candidate)}"
+                        check_origin(base, nonce, protocol, tls)
+                        request(f"{base}/mocks/public/items/warm-{nonce}", protocol, tls)
+                        cases = ("warm", "miss", "forward")
+                        for case in cases[trial % 3:] + cases[:trial % 3]:
+                            print(f"{protocol}, {candidate}, {workers} workers, round {trial}, {case}", flush=True)
+                            sample = measure(args, base, origin, cache, case, nonce, protocol, tls)
+                            sample["round"] = trial
+                            samples.setdefault((protocol, workers, case, candidate), []).append(sample)
+    return samples
 
 
 def main():
@@ -195,18 +303,24 @@ def main():
     parser.add_argument("--seconds", type=int, default=5)
     parser.add_argument("--connections", type=int, default=64)
     parser.add_argument("--rounds", type=int, default=3)
+    parser.add_argument("--protocols", nargs="+", choices=PROTOCOLS, default=["http1"])
+    parser.add_argument("--redis-url", help="Exclusive RedisJSON endpoint for the benchmark, with no embedded credentials")
+    parser.add_argument("--redis-cli", default="redis-cli", help="Redis CLI for a remote endpoint")
     parser.add_argument("--output", type=Path, default=Path("bench/results.json"))
     args = parser.parse_args()
     if min(args.seconds, args.connections, args.rounds, *args.workers) < 1:
         parser.error("Durations and counts must be positive")
+    if args.redis_url:
+        address = urlsplit(args.redis_url)
+        if address.scheme not in ("redis", "rediss") or not address.hostname or address.username is not None:
+            parser.error("Use a redis:// or rediss:// URL with no embedded credentials")
     args.output = args.output.resolve()
     args.node = args.node.expanduser().resolve()
     rust = ROOT / "target/release"
     run(["cargo", "build", "--release", "--locked", "--bins"], cwd=ROOT)
     versions = {"node": output(args.node, "--version"), "rustc": output("rustc", "--version"),
                 "oha": output("oha", "--version"), "os": platform.platform(),
-                "redis_image": REDIS_IMAGE, "baseline": BASELINE}
-    samples = {}
+                "baseline": BASELINE}
     with tempfile.TemporaryDirectory(prefix="speedis-benchmark-") as scratch:
         scratch = Path(scratch)
         js = scratch / "javascript"
@@ -216,40 +330,23 @@ def main():
         run(["tar", "-xf", archive, "-C", js])
         run(["npm", "ci", "--no-audit", "--no-fund"], cwd=js,
             env={**os.environ, "PATH": f"{args.node.parent}{os.pathsep}{os.environ['PATH']}"})
-        rust_dir = scratch / "rust"
-        rust_dir.mkdir()
-        proxy, metrics, origin = port(), port(), port()
-        base = f"http://127.0.0.1:{proxy}/bench"
+        origin = port()
+        tls = certificates(scratch) if any(protocol != "http1" for protocol in args.protocols) else None
         backend = [rust / "speedis-mocks"]
-        with redis() as (cache, container), app(
+        with redis(args.redis_url, args.redis_cli) as cache, app(
             backend, ROOT, scratch / "origin.log", SPEEDIS_MOCK_HTTP="1",
             SPEEDIS_MOCK_BIND="127.0.0.1", SPEEDIS_MOCK_PORT=str(origin),
         ) as mock:
+            ready(lambda: verify_redis(cache))
             ready(lambda: upstream_requests(origin), mock)
-            versions["redis_image_digest"] = output("docker", "inspect", "-f", "{{.Image}}", container)
-            for workers in args.workers:
-                config(js, proxy, metrics, workers, origin, cache)
-                config(rust_dir, proxy, metrics, workers, origin, cache)
-                for trial in range(1, args.rounds + 1):
-                    order = CANDIDATES if trial % 2 else CANDIDATES[::-1]
-                    for candidate in order:
-                        redis_cmd(container, "FLUSHDB")
-                        cwd = js if candidate == "javascript" else rust_dir
-                        cmd = [args.node, "src/index.js"] if candidate == "javascript" else [rust / "speedis"]
-                        with app(cmd, cwd, scratch / f"{candidate}.log", SPEEDIS_BIND="127.0.0.1",
-                                 NODE_ENV="production", RUST_LOG="warn") as proc:
-                            ready(lambda: request(f"{base}/mocks/public/items/forward-ready"), proc)
-                            nonce = f"{workers}-{trial}-{order.index(candidate)}"
-                            check_origin(base, nonce)
-                            request(f"{base}/mocks/public/items/warm-{nonce}")
-                            cases = ("warm", "miss", "forward")
-                            for case in cases[trial % 3:] + cases[:trial % 3]:
-                                print(f"{candidate}, {workers} workers, round {trial}, {case}", flush=True)
-                                sample = measure(args, base, origin, container, case, nonce)
-                                sample["round"] = trial
-                                samples.setdefault((workers, case, candidate), []).append(sample)
-    records = [{"workers": w, "scenario": case, "implementation": impl, "samples": group}
-               for (w, case, impl), group in sorted(samples.items())]
+            server_info = output(*cache.cli, "INFO", "server")
+            versions["redis"] = re.search(r"^redis_version:(\S+)", server_info, re.M)[1]
+            if cache.container:
+                versions["redis_image"] = REDIS_IMAGE
+                versions["redis_image_digest"] = output("docker", "inspect", "-f", "{{.Image}}", cache.container)
+            samples = benchmark(args, js, rust, scratch, cache, origin, tls)
+    records = [{"protocol": protocol, "workers": w, "scenario": case, "implementation": impl, "samples": group}
+               for (protocol, w, case, impl), group in sorted(samples.items())]
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps({"versions": versions, "seconds": args.seconds,
                                       "connections": args.connections, "results": records}, indent=2) + "\n")

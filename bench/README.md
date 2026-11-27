@@ -20,7 +20,15 @@ The defaults are one and four workers, 64 HTTP/1.1 keep-alive connections, and t
 | Cold cache miss and write | Each request uses a new ID. Every HTTP response corresponds to one origin request and one new Redis key. |
 | Uncached proxy | A route outside the cache rules returns `CACHE_NOT_ENABLED`. The origin receives every request and Redis gains zero keys. |
 
-## Results from November 27, 2026
+## Native Linux build
+
+Run the harness on the target VM with compiler flags passed through to Cargo. The harness builds and runs the binaries under `target/release`.
+
+```sh
+RUSTFLAGS='-C target-cpu=native' python3 bench/compare.py --node "$(command -v node)"
+```
+
+## Local macOS results from November 27, 2026
 
 Apple M4 Pro with 12 logical CPUs and 24 GiB RAM, macOS 26.7.3, Redis 8.4.3 with RedisJSON under Docker Desktop, Node 26.13.1, and Rust 1.100.0. The Rust release binary was built from [`e10646e`](https://github.com/fcenedes/speedis/commit/e10646e8a89ff309d4ff5444a13dd25a3a0f5516). Each row uses the median of three five-second samples with 64 concurrent connections. Request logging was disabled. Both implementations recorded only HTTP 200 responses across all 36 samples, totaling 6,327,477 responses.
 

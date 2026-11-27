@@ -7,3 +7,4 @@ mocks/certs/*
 3rparties/haproxy/certs/*
 3rparties/keycloak/certs/*
 .mockups
+__pycache__/
