@@ -19,3 +19,18 @@ The defaults are one and four workers, 64 HTTP/1.1 keep-alive connections, and t
 | Warm cache hit | A prefilled key returns the expected body and `CACHE_HIT`. During load, the origin receives zero requests and Redis gains zero keys. |
 | Cold cache miss and write | Each request uses a new ID. Every HTTP response corresponds to one origin request and one new Redis key. |
 | Uncached proxy | A route outside the cache rules returns `CACHE_NOT_ENABLED`. The origin receives every request and Redis gains zero keys. |
+
+## Results from November 27, 2026
+
+Apple M4 Pro with 12 logical CPUs and 24 GiB RAM, macOS 26.7.3, Redis 8.4.3 with RedisJSON under Docker Desktop, Node 26.13.1, and Rust 1.100.0. The Rust release binary was built from [`e10646e`](https://github.com/fcenedes/speedis/commit/e10646e8a89ff309d4ff5444a13dd25a3a0f5516). Each row uses the median of three five-second samples with 64 concurrent connections. Request logging was disabled. Both implementations recorded only HTTP 200 responses across all 36 samples, totaling 6,327,477 responses.
+
+| Workers | Workload | JS req/s | Rust req/s | Rust throughput gain | JS p95 | Rust p95 |
+|---:|---|---:|---:|---:|---:|---:|
+| 1 | Warm cache hit | 27,145 | 42,580 | +57% | 3.73 ms | 2.33 ms |
+| 1 | Cold miss and write | 12,687 | 19,438 | +53% | 7.10 ms | 4.80 ms |
+| 1 | Uncached proxy | 21,299 | 33,742 | +58% | 3.85 ms | 2.46 ms |
+| 4 | Warm cache hit | 50,879 | 55,628 | +9% | 2.15 ms | 2.01 ms |
+| 4 | Cold miss and write | 17,111 | 24,616 | +44% | 5.52 ms | 3.76 ms |
+| 4 | Uncached proxy | 56,246 | 63,727 | +13% | 2.23 ms | 1.39 ms |
+
+These are single-host saturation measurements using small JSON responses and a shared Redis container. The results describe this HTTP/1.1 setup and include Redis network and serialization time. [Raw samples, latency percentiles, and Redis checks](./results-2026-11-27.json)

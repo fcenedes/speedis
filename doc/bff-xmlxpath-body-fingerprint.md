@@ -18,7 +18,7 @@ The extracted texts are concatenated in the order the expressions are declared, 
 |---|---|---|---|---|
 | `xpaths` | `string[]` | ✅ | — | XPath 1.0 expressions to evaluate against the document. Results are concatenated in declaration order. |
 | `namespaces` | `object` | ❌ | `{}` | Prefix-to-URI map for namespace-aware evaluation, e.g. `{ "soap": "http://schemas.xmlsoap.org/soap/envelope/" }`. |
-| `algorithm` | `string` | ❌ | `"md5"` | Hash algorithm. Any value accepted by Node.js [`crypto.createHash()`](https://nodejs.org/api/crypto.html#cryptocreatehashalgorithm-options). |
+| `algorithm` | String | No | `"md5"` | OpenSSL digest name such as `sha256`. An empty string uses the extracted text directly. |
 | `encoding` | `string` | ❌ | `"hex"` | Output encoding: `"hex"` or `"base64"`. |
 
 ## Configuration Example

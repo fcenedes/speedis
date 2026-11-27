@@ -1,6 +1,6 @@
 # `x-speedis-cache-status` reference
 
-Every response Speedis emits carries an `x-speedis-cache-status` header whose value follows the format `<STATUS> from <hostname>`. The hostname comes from the hostname of the process that produced the response (useful to identify which Speedis instance served the request when running behind a load balancer).
+Cache and proxy responses carry an `x-speedis-cache-status` header whose value follows the format `<STATUS> from <hostname>`. The hostname identifies the instance that handled the request.
 
 The Prometheus metrics `speedis_http_responses_total` and `speedis_http_responses_duration` use the `<STATUS>` prefix as their `cacheStatus` label, so this table is also the authoritative key for dashboard breakdowns (see [Grafana.md](./Grafana.md)).
 
@@ -18,7 +18,7 @@ The Prometheus metrics `speedis_http_responses_total` and `speedis_http_response
 | `CACHE_NO_LOCK` | `cache.rs` | 503 | `distributedRequestsCoalescing` is enabled and Speedis exhausted `retryCount` attempts to acquire the Redis lock guarding the refresh. |
 | `CACHE_REDIS_OUTAGE` | `cache.rs` | 503 | The Redis circuit breaker is open and `disableOriginOnRedisOutage: true`, so Speedis refused to fall through to the origin. |
 | `CACHE_ERROR_400` | `cache.rs` | 400 | The request was syntactically invalid (e.g. `If-None-Match: "*"` mixed with other tags — see RFC 9110 §13.1.2). |
-| `CACHE_ERROR_500` | `cache.rs` | 500 | An unexpected exception was caught while processing the cacheable flow. The log line carries the underlying error. |
+| `CACHE_ERROR_500` | `server.rs` | 500 | An unexpected exception was caught while processing the cacheable flow. The log line carries the underlying error. |
 | `CACHE_NOT_ENABLED` | `server.rs` | passthrough | The request matched no cacheable pattern, so Speedis behaved as a plain proxy. |
 
 The cache flow is implemented in [`src/cache.rs`](../src/cache.rs). The HTTP proxy and error routing live in [`src/server.rs`](../src/server.rs).

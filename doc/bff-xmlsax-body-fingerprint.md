@@ -15,7 +15,7 @@ It extracts the text content of a set of XML elements, concatenates them in docu
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
 | `elements` | `string[]` | ✅ | — | Qualified XML element names whose text content will be extracted (e.g. `"soap:Body"`, `"wsse:UsernameToken"`). Matching is **case-sensitive**. |
-| `algorithm` | `string` | ❌ | `"md5"` | Hash algorithm. Any value accepted by Node.js [`crypto.createHash()`](https://nodejs.org/api/crypto.html#cryptocreatehashalgorithm-options) is valid (e.g. `"sha256"`). |
+| `algorithm` | String | No | `"md5"` | OpenSSL digest name such as `sha256`. An empty string uses the extracted text directly. |
 | `encoding` | `string` | ❌ | `"hex"` | Output encoding of the hash digest: `"hex"` or `"base64"`. |
 
 ## Configuration Example

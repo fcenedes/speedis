@@ -6,7 +6,7 @@ For the higher-level concepts (transformations, phases, ordering, `no-transform`
 
 ## Built-in libraries
 
-Speedis ships four built-in action libraries. Each library is auto-registered the first time a transformation references it, unless you remap it through `bff.actionsLibraries`.
+The Rust action catalog includes the four libraries below.
 
 | Library ID | Source | Purpose |
 |------------|--------|---------|

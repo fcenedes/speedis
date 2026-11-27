@@ -4,7 +4,7 @@
 
 **Speedis is a High-Performance Shared HTTP Cache with Geographical Distribution Capability, Backend-for-Frontend layer and User-Aware Caching**
 
-In the implementation, the guidelines established in [RFC 9110](https://www.rfc-editor.org/rfc/rfc9111.html) on HTTP Semantics and [RFC 9111](https://www.rfc-editor.org/rfc/rfc9111.html) on HTTP Caching have been followed.
+In the implementation, the guidelines established in [RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html) on HTTP Semantics and [RFC 9111](https://www.rfc-editor.org/rfc/rfc9111.html) on HTTP Caching have been followed.
 In the design of Speedis, special attention has been given to incorporating mechanisms to protect the origin servers against overloading.
 
 Implementing a shared HTTP cache provides benefits among which the following are highlighted:

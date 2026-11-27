@@ -14,7 +14,7 @@ Below are the steps to use it.
 
 <img src="./img/import.png"/>
 
-4. **Upload the contents of the ./conf/grafana/Speedis-dashboard.json file.**
+4. **Upload the contents of the ./3rparties/grafana/Speedis-dashboard.json file.**
 
 <img src="./img/upload.png"/>
 
@@ -32,7 +32,7 @@ As an example: [HAProxy 2 Full](https://grafana.com/grafana/dashboards/12693-hap
 
 ## Available metrics
 
-Speedis exposes Prometheus metrics on a dedicated HTTP server (default port `3003`, path `/metrics`). The metrics are aggregated across all cluster workers via [`prom-client`](https://github.com/siimon/prom-client)'s `AggregatorRegistry`, on top of the default Node.js process metrics (event-loop lag, GC, RSS, etc.).
+Speedis exposes Prometheus metrics on a dedicated HTTP server (default port `3003`, path `/metrics`). The Tokio worker threads share one Prometheus registry. Linux builds also export process metrics.
 
 | Metric | Type | Labels | Description |
 |--------|------|--------|-------------|
@@ -43,5 +43,5 @@ Speedis exposes Prometheus metrics on a dedicated HTTP server (default port `300
 
 Per-origin metrics can be disabled with `"metrics": false` in the origin configuration (see [Configuration.md](./Configuration.md#origin-configuration)). The metrics server itself is controlled by the top-level `metricServerPort` and `metricServerLogLevel` fields.
 
-The bundled Grafana dashboard (`./conf/grafana/Speedis-dashboard.json`) uses these four metrics together with the `cacheStatus` label (see [CacheStatus.md](./CacheStatus.md)) to break down hit ratio, latency percentiles and origin pressure.
+The bundled Grafana dashboard (`./3rparties/grafana/Speedis-dashboard.json`) uses these four metrics together with the `cacheStatus` label (see [CacheStatus.md](./CacheStatus.md)) to break down hit ratio, latency percentiles and origin pressure.
 

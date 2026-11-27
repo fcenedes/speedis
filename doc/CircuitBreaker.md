@@ -10,7 +10,7 @@ docker compose up --build -d
 ```
 To visualize the effects, we will use a dashboard that we will import into Grafana.
 
-Follow this [instructions to import](./3rparties/grafana.md) it into the grafana instance.
+Follow this [instructions to import](./Grafana.md) it into the grafana instance.
 
 The next step is to generate load on the platform using [artillery](https://www.artillery.io/).
 Specifically, we will use a scenario where, at a rate of 500 times per second, two requests are sent to the cache for 15 minutes.

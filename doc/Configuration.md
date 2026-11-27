@@ -6,6 +6,8 @@ The Rust service accepts the existing Speedis JSON files and RedisJSON cache doc
 
 Both layers can be loaded either from local JSON files or remotely from a Redis database. Selection is driven by environment variables (see [Environment variables](#environment-variables-for-redis-connection)).
 
+Built-in BFF actions keep their existing names. JSON selectors use RFC 9535 JSONPath, and custom JavaScript actions require a Rust implementation. Cache entries store UTF-8 response bodies in the legacy RedisJSON layout. Speedis forwards non-UTF-8 bodies byte for byte.
+
 ## Table of contents
 
 - [Loading configuration](#loading-configuration)
@@ -138,11 +140,11 @@ The schema for an origin sets `additionalProperties: false`; any field not liste
 |-------|------|-----------|---------|-------------|
 | `id` | String | Yes | — | Stable identifier of the origin. Used in logs, metrics (`origin` label) and — unless disabled via `cache.includeOriginIdInCacheKey: false` — as the first segment of the Redis cache key. |
 | `prefix` | String | Yes | — | URL path prefix used to route incoming requests to this origin (e.g. `/cache`). When the request reaches the origin, this prefix is stripped from the path. |
-| `logLevel` | String | No | `"info"` | Pino log level for this origin (`trace`, `debug`, `info`, `warn`, `error`, `fatal`). |
+| `logLevel` | String | No | `"info"` | Legacy field. The Rust process uses the global tracing filter. |
 | `exposeErrors` | Boolean | No | `false` | When `true`, Speedis includes a descriptive `msg` field in the JSON response body of internal error responses (e.g. 500 / 503 / 504). Leave it as `false` in production to avoid leaking internal details. |
 | `metrics` | Boolean | No | `true` | Enables Prometheus metrics (`speedis_http_requests_total`, `speedis_http_responses_total`, `speedis_http_responses_duration`, `speedis_tcp_connections`) for this origin. |
-| `origin` | Boolean or String or [String] | No | `false` | A boolean enables reflection or disables CORS. A string supplies a fixed response header. An array reflects origins on the list. |
-| `cors` | Object | No | — | Per-origin [CORS configuration object](#cors-configuration-object). When omitted (or `enabled: false`), `@fastify/cors` is not registered for this origin and no `Access-Control-*` headers are added. |
+| `origin` | Object | Yes | — | [Upstream connection and authentication settings](#origin-configuration-object). |
+| `cors` | Object | No | — | Per-origin [CORS policy](#cors-configuration-object). |
 | `bff` | Object | No | — | [Backend-For-Frontend transformations](#backend-for-frontend-bff-configuration-object) applied at various phases of the request lifecycle. |
 | `variantsTracker` | Object | No | — | [Variant Tracker](#variant-tracker) settings — counts how many distinct response shapes a URL produces. |
 | `cache` | Object | No | — | [Cache configuration object](#cache-configuration-object). |
@@ -186,7 +188,7 @@ For HTTP/1, `keepAlive` enables reuse of idle upstream connections and `maxFreeS
 
 | Field | Default | Behavior |
 |---|---|---|
-| `enabled` | Boolean | No | `true` | Enables passive identity extraction for private rules. |
+| `enabled` | `true` | Enables the configured breaker. |
 | `resetTimeout` | `30000` | Time in milliseconds before a half-open probe. |
 | `rollingCountTimeout` | `10000` | Failure tracking window in milliseconds. |
 | `rollingCountBuckets` | `10` | Number of buckets in the rolling window. |
@@ -205,7 +207,7 @@ When the extraction fails for a request targeting a `private` resource, Speedis 
 
 | Field | Type | Mandatory | Default | Description |
 |-------|------|-----------|---------|-------------|
-| `enabled` | Boolean | No | `true` | Enables BFF action processing for this origin. |
+| `enabled` | Boolean | No | `true` | Enables passive identity extraction for private rules. |
 | `scheme` | String | No | `"Basic"` | Authentication scheme expected in the `Authorization` header. Supported values: `"Basic"`, `"Bearer"`. |
 | `realm` | String | No | — | Used in the `WWW-Authenticate` header to tell clients which protected area they failed to access. |
 | `bearer` | Object | Yes when `scheme` is `"Bearer"` | — | Bearer-token validation options. See below. |
@@ -249,7 +251,7 @@ Speedis can apply transformations to incoming requests and outgoing responses at
 
 | Field | Type | Mandatory | Default | Description |
 |-------|------|-----------|---------|-------------|
-| `enabled` | Boolean | No | `true` | Enables variant tracking for the configured patterns. |
+| `enabled` | Boolean | No | `true` | Enables BFF action processing for this origin. |
 | `actionsLibraries` | Object | No | — | Legacy plugin configuration. Custom actions require a Rust implementation before migrating an origin that uses this field. |
 | `transformations` | [Object] | Yes when `enabled !== false` | — | Ordered list of transformation rules. See below. |
 
@@ -322,7 +324,7 @@ The Variant Tracker observes the responses Speedis sends for selected URLs and c
 
 | Field | Type | Mandatory | Default | Description |
 |-------|------|-----------|---------|-------------|
-| `enabled` | Boolean | No | `true` | Enables caching and purging for this origin. |
+| `enabled` | Boolean | No | `true` | Enables variant tracking for the configured patterns. |
 | `urlPatterns` | [String] | Yes when `enabled !== false` | — | Regular expressions; only requests whose URL matches at least one of them are tracked. |
 
 Within a tracked response you can run BFF transformations under the `VariantsTracker` phase to **normalize** the body before fingerprinting (e.g. drop volatile fields). Those transformations don't affect the response sent to the client; they only shape the input to the MD5 hash.
@@ -335,8 +337,8 @@ Within a tracked response you can run BFF transformations under the `VariantsTra
 
 | Field | Type | Mandatory | Default | Description |
 |-------|------|-----------|---------|-------------|
-| `enabled` | Boolean | No | `true` | Enables CORS for this origin. |
-| `purgePath` | String | No | `"/purge"` | URL path prefix that turns a `DELETE` request into a cache purge. The effective endpoint is `<origin.prefix><purgePath>...` (e.g. with `prefix: "/cache"` and the default, `DELETE /cache/purge/...`). Wildcard `purge/*` flushes every entry stored under the origin's namespace in Redis. |
+| `enabled` | Boolean | No | `true` | Enables caching and purging for this origin. |
+| `purgePath` | String | No | `"/purge"` | URL path prefix that turns a `DELETE` request into a cache purge. The effective endpoint is `<origin.prefix><purgePath>...` (e.g. with `prefix: "/cache"` and the default, `DELETE /cache/purge/...`). Wildcard `purge/*` removes entries matched under the origin namespace. Exact purges remove the GET and HEAD entries. |
 | `purgeToken` | String | No | — | Shared secret. When set, purge requests must include the header `X-Speedis-Purge-Token: <value>`; otherwise the request is rejected with `401 Unauthorized`. Leaving this field empty leaves the purge endpoint open — only safe when access is restricted upstream (private network, reverse proxy ACL, etc.). |
 | `includeOriginIdInCacheKey` | Boolean | No | `true` | When `true`, the origin's `id` becomes the first segment of every cache key. Setting it to `false` makes cache entries shareable across origins that point to the same underlying resource (advanced; you must guarantee global key uniqueness yourself). |
 | `defaultCacheSettings` | Object | No | See [defaults](#default-cache-settings-configuration-object) | Default per-URL cache behavior. Merged with each cacheable entry. |
@@ -427,7 +429,7 @@ The `cors` object configures cross-origin requests per origin. Speedis adds thes
 
 | Field | Type | Mandatory | Default | Description |
 |-------|------|-----------|---------|-------------|
-| `enabled` | Boolean | No | `true` | Enables this configuration block. |
+| `enabled` | Boolean | No | `true` | Enables CORS for this origin. |
 | `origin` | Boolean or String or [String] | No | `false` | A boolean enables reflection or disables CORS. A string supplies a fixed response header. An array reflects origins on the list. |
 | `methods` | [String] | No | `['GET','HEAD','POST']` | HTTP methods permitted for cross-origin requests. Populates `Access-Control-Allow-Methods`. Allowed values are constrained by the schema to `GET`, `HEAD`, `PUT`, `PATCH`, `POST`, `DELETE`, `OPTIONS`. |
 | `allowedHeaders` | [String] | No | Reflects `Access-Control-Request-Headers` | Request headers that browsers are allowed to send. Populates `Access-Control-Allow-Headers`. |
