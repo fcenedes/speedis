@@ -31,3 +31,5 @@ The instances automatically terminate after 45 minutes. Destroy the Terraform co
 ## Rust Redis connection sweep
 
 Set `TF_VAR_benchmark=redis-connections` before applying and destroying the configuration. This runs Speedis with four Tokio workers and 1, 2, and 4 Redis read connections per origin. It measures warm hits over all three client protocols, verifies the physical socket count with Redis, and records Redis command time and main-thread CPU. The default `comparison` mode runs the original JavaScript and Rust comparison.
+
+[redis-rs 1.8.3 results](./redis-connections-2026-11-27.md) · [redis-rs 0.32.7 results](./redis-connections-0.32.7-2026-11-27.md)

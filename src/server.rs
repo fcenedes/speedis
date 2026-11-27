@@ -1,5 +1,6 @@
 use std::{
     net::SocketAddr,
+    num::NonZeroUsize,
     sync::Arc,
     time::{Duration, Instant},
 };
@@ -104,8 +105,13 @@ impl Site {
                     .redis_breaker
                     .then_some(redis.redis_breaker_options)
                     .flatten();
+                let read_connections = if cache.is_some() {
+                    redis.read_connections
+                } else {
+                    NonZeroUsize::MIN
+                };
                 Some(
-                    Store::connect(client, redis.redis_timeout, breaker, redis.read_connections)
+                    Store::connect(client, redis.redis_timeout, breaker, read_connections)
                         .await
                         .context("Connecting to origin Redis")?,
                 )

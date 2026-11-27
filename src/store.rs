@@ -130,8 +130,10 @@ impl Store {
     }
 
     pub async fn json_get(&self, key: &str) -> Result<Option<Vec<u8>>> {
-        self.query_on(self.reader(), redis::cmd("JSON.GET").arg(key))
-            .await
+        // Omitting the path returns the root document directly, as in the legacy cache.
+        let no_path: &[&str; 0] = &[];
+        let command = redis::Cmd::json_get(key, no_path)?;
+        self.query_on(self.reader(), &command).await
     }
 
     pub async fn write(

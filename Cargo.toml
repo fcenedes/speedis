@@ -23,7 +23,7 @@ openssl = "0.10"
 prometheus = { version = "0.14", features = ["process"] }
 quick-xml = "0.39"
 rand = "0.9"
-redis = { version = "1.8.3", default-features = false, features = ["connection-manager", "tokio-rustls-comp", "script"] }
+redis = { version = "1.8.3", default-features = false, features = ["connection-manager", "json", "tokio-rustls-comp", "script"] }
 regex = "1"
 regress = "0.10"
 reqwest = { version = "0.12", default-features = false, features = ["http2", "json", "rustls-tls", "charset"] }

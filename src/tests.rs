@@ -103,6 +103,16 @@ fn bundled_origins_validate_and_compile_bff() {
     }
 }
 
+#[test]
+fn redis_json_get_root_preserves_wire_format() {
+    let no_path: &[&str; 0] = &[];
+    let command = redis::Cmd::json_get("entry", no_path).unwrap();
+    assert_eq!(
+        command.get_packed_command(),
+        redis::cmd("JSON.GET").arg("entry").get_packed_command()
+    );
+}
+
 #[tokio::test]
 async fn forwards_binary_bodies_over_http1_and_http2_with_cors_and_upstream_headers() {
     let upstream = origin(Router::new().fallback(|request: Request| async move {
@@ -362,7 +372,7 @@ async fn cache_redisjson_parity_revalidation_purge_private_and_coalescing() {
         }
     }))
     .await;
-    let cfg = json!({
+    let mut cfg = json!({
         "id": namespace, "prefix": "/p",
         "origin": {
             "http1xOptions": {"host": "127.0.0.1", "port": upstream.port},
@@ -379,8 +389,10 @@ async fn cache_redisjson_parity_revalidation_purge_private_and_coalescing() {
             ]
         }
     });
+    let config = config::parse_origin(cfg.clone()).unwrap();
+    assert_eq!(config.redis.unwrap().read_connections.get(), 2);
+    cfg["redis"]["readConnections"] = json!(1);
     let first = make_proxy(cfg.clone(), None).await;
-    let mut cfg = cfg;
     cfg["redis"]["readConnections"] = json!(4);
     let second = make_proxy(cfg, None).await;
 
