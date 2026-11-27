@@ -8,7 +8,7 @@ Ensure you have the following installed:
 - [Redis-Cli](https://redis.io/docs/latest/develop/tools/cli/)
 ## **Clone the repository**  
 ```sh
-git clone https://github.com/mjguisado/speedis.git
+git clone https://github.com/fcenedes/speedis.git
 cd speedis
 ```
 ## **Generate self signed certificate**
@@ -25,9 +25,9 @@ The Speedis Root CA certificate is used to sign the certificates of the other co
 ./ca/generate_certificate.sh
 ```
 ### Mocks Server
-The mock server can run over HTTP/2 when started with the environment variable MOCKS_HTTP2=true.
+The Rust mock server negotiates HTTP/1.1 and HTTP/2 over TLS.
 In practice, HTTP/2 is effectively tied to HTTPS, since browsers only support HTTP/2 over secure connections.
-The supported domains are mocks, mocks.localhost, mocks2 & mocks2.localhost
+The supported domains are mocks and mocks.localhost
 ```sh
 ./mocks/generate_certificate.sh
 ```
@@ -47,13 +47,13 @@ The supported domains are: speedis, speedis.localhost, mocks, mocks.localhost, m
 ## **Start the environment**
 Run the following command to start all services:  
 ```sh
-docker compose up --watch --build
+docker compose up --build
 ```
 This will start:
 - **Redis**: in-memory shared data storage.
 - **HAProxy**: reverse proxy (TLS termination, domain-to-origin routing).
-- **Speedis**: the main caching service.
-- **Mocks**: mocked origin server that can be reached over HTTP/1.1 and (with `MOCKS_HTTP2=true`) HTTP/2.
+- **Speedis**: the Rust caching service.
+- **Mocks**: mocked origin server with HTTP/1.1 and HTTP/2 over TLS.
 - **Prometheus**: scrapes Speedis metrics from `http://speedis:3003/metrics`.
 - **Grafana**: visualizes the Prometheus metrics (see [Grafana.md](./Grafana.md)).
 ## **Verify the setup**  
@@ -88,9 +88,9 @@ You can find examples of request to the different services in [./Requests.md](./
 
 ## **Environment variables**
 
-Speedis is configured through the JSON files described in [Configuration.md](./Configuration.md), but a small set of environment variables controls how Speedis bootstraps and connects to its dependencies (`USE_REDIS_CONFIG`, `SPEEDIS_CONFIG_KEY`, the `REDIS_*` connection variables, `NODE_ENV`, `NODE_TLS_REJECT_UNAUTHORIZED`). They are documented in [EnvironmentVariables.md](./EnvironmentVariables.md).
+See [EnvironmentVariables.md](./EnvironmentVariables.md) for the configuration store and runtime options. The bundled origin points to the self-signed mock and sets its own TLS verification option.
 
-The bundled `compose.yml` already exports `NODE_TLS_REJECT_UNAUTHORIZED=0` for the `speedis` service so it can talk to the self-signed HTTPS endpoints used by the mocks.
+Compose mounts the demo certificates read-only. It runs the mock with a user that can read the locally generated key. Override `SPEEDIS_MOCK_USER` with a UID and GID that can read that key if you want to use a different user.
 
 ## **Load origin configuration**  
 Speedis can load origin configurations from either local files or a Redis database.
@@ -105,7 +105,7 @@ Load the origin configurations
 ```
 Start the rest of the service including Speedis
 ```sh
-docker compose --profile develop up --watch --build
+docker compose up --build
 ```
 
 ## **Stopping the environment**
@@ -117,15 +117,11 @@ or to stop all containers and delete the Prometheus data volumen, run:
 ```sh
 docker compose down -v
 ```
-## **Running speedis in local**  
-The project includes configurations that allow you to debug Speedis while it runs inside a Docker environment.
-However, in some cases, it can be useful to run Speedis locally while keeping the rest of the components running in Docker.
-To do this, you need to stop the Speedis instance running in Docker.
+## Running Speedis on the host
+
+Stop the Compose proxy and point the origin JSON files at the Redis and mock ports published on the host. For the sample cache origin, use `redis://127.0.0.1:6379` and `https://mocks.localhost:3030`.
+
 ```sh
 docker compose stop speedis
-```
-and sart Speedis locally. 
-If you make requests to the mock server using HTTP/2, note that because self-signed certificates are used, you must start Speedis with an option that tells it to trust those certificates.
-```sh
-NODE_TLS_REJECT_UNAUTHORIZED=0 ./node_modules/nodemon/bin/nodemon.js ./src/index.js
+cargo run --release --locked
 ```

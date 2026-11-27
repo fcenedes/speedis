@@ -1,0 +1,42 @@
+[package]
+name = "speedis"
+version = "3.0.0"
+edition = "2024"
+rust-version = "1.89"
+license = "SSPL-1.0"
+description = "Redis-backed HTTP cache and reverse proxy"
+default-run = "speedis"
+
+[dependencies]
+anyhow = "1"
+axum = { version = "0.8", features = ["http2"] }
+axum-server = { version = "0.8", features = ["tls-rustls-no-provider"] }
+base64 = "0.22"
+bytes = "1"
+hostname = "0.4"
+httpdate = "1"
+icu_collator = "2"
+icu_locale = "2"
+josekit = "0.10"
+jsonschema = { version = "0.33", default-features = false }
+openssl = "0.10"
+prometheus = { version = "0.14", features = ["process"] }
+quick-xml = "0.39"
+rand = "0.9"
+redis = { version = "0.32", default-features = false, features = ["connection-manager", "tokio-rustls-comp", "script"] }
+regex = "1"
+regress = "0.10"
+reqwest = { version = "0.12", default-features = false, features = ["http2", "json", "rustls-tls", "charset"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+serde_json_path = "0.7"
+sxd-document = "0.3"
+sxd-xpath = "0.4"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "signal", "sync", "time"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+url = "2"
+
+[dev-dependencies]
+tower = { version = "0.5", features = ["util"] }

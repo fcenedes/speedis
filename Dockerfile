@@ -1,30 +1,31 @@
-ARG NODE_VERSION=26
-FROM node:${NODE_VERSION}-alpine AS base
-
-RUN apk add --no-cache curl
+FROM rust:1.89-bookworm AS build
 WORKDIR /usr/src/app
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends libssl-dev pkg-config \
+    && rm -rf /var/lib/apt/lists/*
+COPY Cargo.toml Cargo.lock ./
+COPY schemas/ schemas/
+COPY src/ src/
+COPY mocks/users.json mocks/users.json
+RUN --mount=type=cache,target=/usr/local/cargo/registry \
+    cargo build --locked --release --bins
 
-FROM base AS development
-ENV NODE_ENV=development
-RUN npm install -g nodemon
-RUN --mount=type=bind,source=package.json,target=package.json \
-    --mount=type=bind,source=package-lock.json,target=package-lock.json \
-    --mount=type=cache,target=/root/.npm \
-    npm ci --include=dev
-COPY . .
-RUN chown -R node:node .
-USER node
-EXPOSE 3001 3003 9229-9249
-CMD ["nodemon", "src/index.js"]
+FROM debian:bookworm-slim AS runtime
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends ca-certificates libssl3 \
+    && rm -rf /var/lib/apt/lists/* \
+    && useradd --system --uid 10001 --no-create-home speedis
+WORKDIR /usr/src/app
+USER speedis
 
-FROM base AS production
-ENV NODE_ENV=production
-RUN --mount=type=bind,source=package.json,target=package.json \
-    --mount=type=bind,source=package-lock.json,target=package-lock.json \
-    --mount=type=cache,target=/root/.npm \
-    npm ci
-COPY . .
-RUN chown -R node:node .
-USER node
+FROM runtime AS mocks
+COPY --from=build /usr/src/app/target/release/speedis-mocks /usr/local/bin/speedis-mocks
+EXPOSE 3030
+ENTRYPOINT ["speedis-mocks"]
+
+FROM runtime AS speedis
+COPY --from=build /usr/src/app/target/release/speedis /usr/local/bin/speedis
+COPY conf/speedis.json conf/speedis.json
+COPY conf/origins/ conf/origins/
 EXPOSE 3001 3003
-CMD  ["node", "src/index.js"]
+ENTRYPOINT ["speedis"]

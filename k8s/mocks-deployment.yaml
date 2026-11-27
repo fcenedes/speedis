@@ -17,7 +17,20 @@ spec:
     spec:
       containers:
       - name: mocks
-        image: mjguisado/mocks:latest
+        image: speedis-mocks:local
+        imagePullPolicy: IfNotPresent
         ports:
         - containerPort: 3030
-
+        volumeMounts:
+        - name: mocks-certs
+          mountPath: /usr/src/app/mocks/certs
+          readOnly: true
+      volumes:
+      - name: mocks-certs
+        secret:
+          secretName: speedis-mock-origin-tls
+          items:
+          - key: tls.crt
+            path: mocks.crt
+          - key: tls.key
+            path: mocks.key

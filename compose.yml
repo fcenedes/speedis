@@ -27,7 +27,7 @@ services:
     cpus: 0.25
     mem_limit: 256m
   redis:
-    image: redis
+    image: redis:8.4.3-alpine
     container_name: redis
     ports:
       - 6379:6379
@@ -40,49 +40,33 @@ services:
     cpus: 1      
     mem_limit: 512m
   mocks:
-    image: mjguisado/mocks:latest
+    image: speedis-mocks:local
     pull_policy: build
     build:
       context: .
-      dockerfile: Dockerfile.mocks
+      target: mocks
     container_name: mocks
+    user: "${SPEEDIS_MOCK_USER:-0:0}"
     restart: unless-stopped
-    develop:
-      watch:
-        - action: rebuild
-          path: package*.json
-        - action: sync
-          path: ./mocks
-          target: /usr/src/app/mocks
+    volumes:
+      - ./mocks/certs:/usr/src/app/mocks/certs:ro
     ports:
       - 3030:3030
-    cpus: 0.25     
+    cpus: 0.25
     mem_limit: 128m
   speedis:
-    image: mjguisado/speedis:latest
+    image: speedis:local
     pull_policy: build
     build:
       context: .
-      dockerfile: Dockerfile
-      target: development
+      target: speedis
     container_name: speedis
     restart: unless-stopped
-    develop:
-      watch:
-        - action: rebuild
-          path: package*.json
-        - action: sync
-          path: ./src
-          target: /usr/src/app/src
-        - action: sync+restart
-          path: ./conf
-          target: /usr/src/app/conf
-    environment:
-      - NODE_TLS_REJECT_UNAUTHORIZED=0
+    volumes:
+      - ./conf:/usr/src/app/conf:ro
     ports:
       - 3001:3001
       - 3003:3003
-      - "9229-9249:9229-9249"
     depends_on:
       mocks:
         condition: service_started

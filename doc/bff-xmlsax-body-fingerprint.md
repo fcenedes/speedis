@@ -89,9 +89,9 @@ This action matches XML elements by their **qualified name** (prefix + local nam
 
 This means `soap:Body` and `s:Body` are treated as different elements even if both prefixes map to the same namespace URI. Make sure the `elements` list uses the same prefixes that appear in your actual XML payloads.
 
-### body is a Buffer
+### Request bodies
 
-Speedis stores `request.body` as a raw `Buffer`. This action converts it to a UTF-8 string before parsing. If your XML uses a different encoding, declare it in the XML declaration (`<?xml version="1.0" encoding="ISO-8859-1"?>`); however, the Buffer-to-string conversion always uses UTF-8. Ensure your origin sends UTF-8 encoded XML for correct results.
+Speedis stores `request.body` as raw bytes. This action converts it to a UTF-8 string before parsing. If your XML uses a different encoding, declare it in the XML declaration (`<?xml version="1.0" encoding="ISO-8859-1"?>`); however, the Buffer-to-string conversion always uses UTF-8. Ensure your origin sends UTF-8 encoded XML for correct results.
 
 ## See Also
 

@@ -10,10 +10,10 @@ Speedis ships four built-in action libraries. Each library is auto-registered th
 
 | Library ID | Source | Purpose |
 |------------|--------|---------|
-| `headers` | [`./src/actions/headers.js`](../src/actions/headers.js) | Manipulate HTTP headers (set, delete, derive `Cache-Control` from status code). |
-| `json` | [`./src/actions/json.js`](../src/actions/json.js) | Manipulate the body when it is JSON (keep / delete by JSONPath). |
-| `xmlsax` | [`./src/actions/xmlsax.js`](../src/actions/xmlsax.js) | Extract XML content using a streaming SAX parser, used for `CacheKeyGeneration`. |
-| `xmlxpath` | [`./src/actions/xmlxpath.js`](../src/actions/xmlxpath.js) | Extract XML content using XPath 1.0 expressions, used for `CacheKeyGeneration`. |
+| `headers` | [`./src/bff.rs`](../src/bff.rs) | Manipulate HTTP headers (set, delete, derive `Cache-Control` from status code). |
+| `json` | [`./src/bff.rs`](../src/bff.rs) | Manipulate the body when it is JSON (keep / delete by JSONPath). |
+| `xmlsax` | [`./src/bff.rs`](../src/bff.rs) | Extract XML content using a streaming SAX parser, used for `CacheKeyGeneration`. |
+| `xmlxpath` | [`./src/bff.rs`](../src/bff.rs) | Extract XML content using XPath 1.0 expressions, used for `CacheKeyGeneration`. |
 
 Action names are referenced as `<libraryId>:<actionName>` in the `uses` field of each action.
 
@@ -189,13 +189,4 @@ Choose this action when you need attribute selection, positional predicates or p
 
 ## Writing your own actions
 
-Custom libraries are registered through `bff.actionsLibraries` (see [Configuration.md](./Configuration.md#backend-for-frontend-bff-configuration-object)). Each library is an ES module that exports named functions with the signature:
-
-```js
-export function actionName(target, params) {
-    // target is the request, response or cache-entry being transformed
-    // params is the contents of the action's "with" field (may be null)
-}
-```
-
-The same `target` and `params` contract applies to every built-in action documented above, so the source files in [`./src/actions/`](../src/actions/) double as a reference implementation when writing your own.
+Implement custom transformations in Rust and register them in the BFF action catalog. Keep the existing `uses` identifier so its configuration rules can continue to refer to it. [Action catalog](../src/bff.rs)

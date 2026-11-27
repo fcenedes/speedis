@@ -18,12 +18,9 @@ Implementing a shared HTTP cache provides benefits among which the following are
 
 ## Features.
 
-### Fast and lightweight.
-Speedis is built on [Node.js](https://nodejs.org), using the [Fastify](https://fastify.dev/) web framework to ensure [high performance](https://fastify.dev/benchmarks/) and efficient request handling.
-This framework allows users to extend its functionality by implementing [plugins](https://fastify.dev/docs/latest/Reference/Plugins/).
-The core of Speedis is developed as a Fastify plugin.
-Speedis creates an instance of the plugin for each origin configuration file.
-Requests are routed to the corresponding plugin instance using a prefix in the URL path.
+### Runtime
+
+Speedis is an HTTP reverse proxy and RedisJSON cache built in Rust with Axum and Tokio. It routes requests by URL prefix and supports HTTP/1.1 and HTTP/2 upstreams. The Rust implementation lives on `main`. The original JavaScript implementation lives on [`dev`](https://github.com/fcenedes/speedis/tree/dev).
 
 ### Backend-For-Frontend (BFF)
 Speedis can apply various transformations to incoming requests and outgoing responses throughout their lifecycle.
@@ -31,7 +28,7 @@ These transformations are designed to adapt the data and behavior of the origin 
 The architecture follows a Backend For Frontend (BFF) pattern, allowing for client-specific optimizations.
 Speedis includes a set of functions, called actions, that allow changes to be made.
 To simplify management, these functions are grouped into libraries.
-Speedis allows easy extension of this model by adding custom actions libraries.
+Custom actions are implemented in Rust and registered in the BFF action catalog.
 
 ### Shared storage backend.
 In a distributed HTTP caching system, a common issue arises when new instances are added to the cache pool.
@@ -78,11 +75,9 @@ This is particularly useful in scenarios where the origin server cannot handle t
 If Redis is unavailable and this setting is enabled, Speedis will return an error response (e.g., HTTP 503) instead of attempting to contact the origin.
 This helps protect backend systems from overload and potential cascading failures.
 
-### Clustering.
-Speedis implements clustering using Node’s built-in [cluster](https://nodejs.org/api/cluster.html) module to fully utilize the potential of multi-core systems and enhance the performance of Node.js applications.
-Clustering enables the creation of multiple worker processes to handle incoming requests, improving performance and optimizing system resource utilization.
-By default, Speedis uses [os.availableParallelism()](https://nodejs.org/api/os.html#osavailableparallelism) to create as many workers as possible.
-It is highly recommended that the environment where Speedis runs has multiple CPUs in order to fully benefit from the clustering functionality. Perform tests to determine the optimal number of CPUs for your case. Keep in mind that, in addition to the thread workers, an additional thread is required to control the cluster’s activity, so a **minimum of three CPUs is recommended**.
+### Concurrency
+
+A single Speedis process runs a multi-threaded Tokio runtime. `maxNumberOfWorkers` caps its worker threads at the CPUs available to the process. Local request coalescing spans those threads. Redis-backed coalescing coordinates multiple Speedis processes.
 
 ###  Geographically Distributed Cache.
 When the clients of a cache are geographically distributed, geographically distributing the cache itself provides additional benefits compared to a local cache, among which the following are highlighted:
@@ -102,9 +97,9 @@ Additionally, in case of issues between Speedis instances and Redis, the instanc
 ## Reverse proxy.
 Incorporating a [reverse proxy](https://en.wikipedia.org/wiki/Reverse_proxy) is a [recommended practice](https://fastify.dev/docs/latest/Guides/Recommendations/#use-a-reverse-proxy).
 In the specific case of Speedis, the main reasons for using it are to facilitate serving multiple domains and to handle TLS termination.
-We propose using HAProxy as the reverse proxy and have included a configuration file example in ./conf/haproxy/haproxy.cfg.
+We propose using HAProxy as the reverse proxy and have included a configuration file example in ./3rparties/haproxy/haproxy.cfg.
 In the HAProxy configuration file, the different domains being served are defined.
-Depending on the domain through which a request is received, the request path sent to the origin is modified by adding the prefix of the plugin instance that will handle it.
+Depending on the domain through which a request is received, the request path sent to the origin is modified by adding the prefix of the configured origin that will handle it.
 Additionally, this folder contains a script to generate a self-signed certificate for the domain used in the configuration.
 In the included example, the following workflow is defined
 
@@ -126,9 +121,18 @@ The application exposes operational metrics using Prometheus, a powerful open-so
 ## Speedis configuration.
 You can find more information about Speedis configuration in [doc/Configuration.md](./doc/Configuration.md).
 
-## Getting Started.
-This repository includes examples of how to deploy Speedis using [Docker Compose](./doc/Docker.md) or in a [Kubernetes cluster](./doc/Kubernetes.md).
-To facilitate testing Speedis’ capabilities, some additional components are also included in the deployment.
+## Getting started
+
+Build the service and mock origin with Rust 1.89 or newer, OpenSSL development headers, and `pkg-config`.
+
+```sh
+cargo build --release --locked --bins
+cargo test --locked
+```
+
+Run [the Docker Compose demo](./doc/Docker.md) with RedisJSON, a TLS-enabled mock origin, HAProxy, and Prometheus. For an existing RedisJSON instance and upstreams, edit the JSON configuration and run `cargo run --release --locked`. The default traffic and metrics ports are 3001 and 3003.
+
+[Configuration compatibility](./doc/Configuration.md) · [Rust versus JavaScript benchmark](./bench/README.md)
 
 ## Known Limitations and RFC 9111 Compliance
 

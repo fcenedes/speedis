@@ -17,21 +17,17 @@ spec:
     spec:
       containers:
       - name: speedis
-        image: mjguisado/speedis
+        image: speedis:local
+        imagePullPolicy: IfNotPresent
         ports:
         - containerPort: 3001
         - containerPort: 3003
-        env:
-        - name: NODE_ENV
-          value: "production"
         volumeMounts:
         - name: speedis-config 
           mountPath: /usr/src/app/conf/speedis.json
           subPath: speedis.json
         - name: speedis-origins
           mountPath: /usr/src/app/conf/origins
-        - name: speedis-certs
-          mountPath: /usr/src/app/conf/certs
       volumes:
       - name: speedis-config
         configMap:
@@ -39,6 +35,3 @@ spec:
       - name: speedis-origins
         configMap:
           name: speedis-origins
-      - name: speedis-certs
-        configMap:
-          name: speedis-certs

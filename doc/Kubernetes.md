@@ -1,5 +1,5 @@
 # Getting Started (Kubernetes)
-This repository includes the manifest files to simplify the deployment and testing of Redis in Kubernetes.
+This repository includes the manifest files to simplify the deployment and testing of Speedis and Redis in Kubernetes.
 ## **Prerequisites**  
 Ensure you have the following installed:
 - [Kubernetes Cluster](https://kubernetes.io/docs/setup/)
@@ -8,15 +8,24 @@ Ensure you have the following installed:
 - [OpenSSL](https://www.openssl.org/)
 ## **Clone the repository**  
 ```sh
-git clone https://github.com/mjguisado/speedis.git
+git clone https://github.com/fcenedes/speedis.git
 cd speedis
 ```
 ## **Generate self signed certificate**
-Generate self signed certificate to test HAProxy TLS termination.
+Generate the demo CA and TLS certificates.
 ```sh
-./3rparties/haproxy/generate_certificate.sh
+./generate_certificates.sh
 ```
-## **Deploy the resources**
+## Build the images
+
+```sh
+docker build --target speedis -t speedis:local .
+docker build --target mocks -t speedis-mocks:local .
+```
+
+Load both images into the test cluster or push them to your registry and update the image references in the deployment manifests.
+
+## Deploy the resources
 1. Change to the K8S directory that contains the manifests:
 ```sh
 cd k8s
@@ -32,6 +41,7 @@ kubectl apply -f ./redis-service.yaml
 ```
 4. Deploy the Mock service:
 ```sh
+kubectl create secret tls speedis-mock-origin-tls --cert=../mocks/certs/mocks.crt --key=../mocks/certs/mocks.key --namespace=speedis --dry-run=client -o yaml | kubectl apply -f -
 kubectl apply -f ./mocks-deployment.yaml
 kubectl apply -f ./mocks-service.yaml
 ```
@@ -39,7 +49,6 @@ kubectl apply -f ./mocks-service.yaml
 ```sh
 kubectl create configmap speedis-config  --from-file=../conf/speedis.json --namespace=speedis --dry-run=client -o yaml | kubectl apply -f -
 kubectl create configmap speedis-origins --from-file=../conf/origins --namespace=speedis --dry-run=client -o yaml | kubectl apply -f -
-kubectl create configmap speedis-certs --from-file=../conf/certs --namespace=speedis --dry-run=client -o yaml | kubectl apply -f -
 kubectl apply -f ./speedis-deployment.yaml
 kubectl apply -f ./speedis-service.yaml
 ```
