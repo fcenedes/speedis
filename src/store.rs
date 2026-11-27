@@ -1,4 +1,12 @@
-use std::{path::PathBuf, sync::Arc, time::Duration};
+use std::{
+    num::NonZeroUsize,
+    path::PathBuf,
+    sync::{
+        Arc,
+        atomic::{AtomicUsize, Ordering},
+    },
+    time::Duration,
+};
 
 use anyhow::{Context, Result};
 use redis::{
@@ -12,8 +20,13 @@ use crate::{breaker::Breaker, config};
 
 #[derive(Clone)]
 pub(crate) struct Store {
-    connection: ConnectionManager,
+    connections: Arc<Connections>,
     breaker: Option<Arc<Breaker>>,
+}
+
+struct Connections {
+    readers: Vec<ConnectionManager>,
+    next_read: AtomicUsize,
 }
 
 pub(crate) fn client(options: &Value) -> Result<redis::Client> {
@@ -54,15 +67,23 @@ impl Store {
         client: redis::Client,
         timeout: Option<i64>,
         breaker: Option<config::Breaker>,
+        read_connections: NonZeroUsize,
     ) -> Result<Self> {
         let mut options =
             ConnectionManagerConfig::new().set_connection_timeout(Duration::from_secs(5));
         if let Some(timeout) = timeout.filter(|timeout| *timeout > 0) {
             options = options.set_response_timeout(Duration::from_millis(timeout as u64));
         }
-        let connection = ConnectionManager::new_with_config(client, options).await?;
+        let mut readers = Vec::with_capacity(read_connections.get());
+        for _ in 0..read_connections.get() {
+            readers
+                .push(ConnectionManager::new_with_config(client.clone(), options.clone()).await?);
+        }
         Ok(Self {
-            connection,
+            connections: Arc::new(Connections {
+                readers,
+                next_read: AtomicUsize::new(0),
+            }),
             breaker: Breaker::new(breaker).map(Arc::new),
         })
     }
@@ -71,14 +92,35 @@ impl Store {
         self.breaker.as_deref().is_some_and(Breaker::is_open)
     }
 
+    fn primary(&self) -> &ConnectionManager {
+        &self.connections.readers[0]
+    }
+
+    fn reader(&self) -> &ConnectionManager {
+        let readers = &self.connections.readers;
+        if readers.len() == 1 {
+            return &readers[0];
+        }
+        let index = self.connections.next_read.fetch_add(1, Ordering::Relaxed) % readers.len();
+        &readers[index]
+    }
+
     async fn query<T: FromRedisValue>(&self, command: &redis::Cmd) -> Result<T> {
+        self.query_on(self.primary(), command).await
+    }
+
+    async fn query_on<T: FromRedisValue>(
+        &self,
+        connection: &ConnectionManager,
+        command: &redis::Cmd,
+    ) -> Result<T> {
         let permit = self
             .breaker
             .as_deref()
             .map(Breaker::enter)
             .transpose()
             .map_err(|_| anyhow::anyhow!("Redis circuit breaker is unavailable"))?;
-        let result = command.query_async(&mut self.connection.clone()).await;
+        let result = command.query_async(&mut connection.clone()).await;
         if let Some(permit) = permit {
             permit.complete(result.is_ok());
         }
@@ -86,7 +128,8 @@ impl Store {
     }
 
     pub async fn json_get(&self, key: &str) -> Result<Option<Vec<u8>>> {
-        self.query(redis::cmd("JSON.GET").arg(key)).await
+        self.query_on(self.reader(), redis::cmd("JSON.GET").arg(key))
+            .await
     }
 
     pub async fn write(
@@ -123,7 +166,7 @@ impl Store {
         // Administrative purges retain access to Redis when the cache circuit is open.
         Ok(redis::cmd("UNLINK")
             .arg(keys)
-            .query_async(&mut self.connection.clone())
+            .query_async(&mut self.primary().clone())
             .await?)
     }
 
@@ -149,7 +192,7 @@ impl Store {
     }
 
     pub async fn scan_unlink(&self, pattern: &str) -> Result<u64> {
-        let mut connection = self.connection.clone();
+        let mut connection = self.primary().clone();
         let mut cursor = 0_u64;
         let mut total = 0;
         loop {
@@ -188,7 +231,7 @@ impl Store {
     pub async fn release(&self, key: &str, token: &str) -> Result<()> {
         let script = "if redis.call('GET', KEYS[1]) == ARGV[1] then return redis.call('UNLINK', KEYS[1]) end return 0";
         // Release only our lease even if the breaker opened during the fetch.
-        self.connection
+        self.primary()
             .clone()
             .req_packed_command(redis::cmd("EVAL").arg(script).arg(1).arg(key).arg(token))
             .await?;

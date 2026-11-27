@@ -86,7 +86,11 @@ PYBUILD
 
 echo 'SPEEDIS_PHASE benchmarking'
 head -1 /proc/stat >/opt/speedis-tools/cpu-before.txt
-python3 -u bench/compare.py --node "$(command -v node)" \
+benchmark_args=(--node "$(command -v node)")
+if [[ '${benchmark}' == 'redis-connections' ]]; then
+    benchmark_args+=(--workers 4 --redis-read-connections 1 2 4)
+fi
+python3 -u bench/compare.py "$${benchmark_args[@]}" \
     --protocols https2 https1 http1 --redis-cli valkey-cli \
     --redis-url 'redis://${redis_address}:6379' --output /opt/speedis-tools/results.json
 echo 'SPEEDIS_PHASE exporting-results'
@@ -123,6 +127,7 @@ data["environment"] = {
     "http_origin": "Loopback HTTP/1.1 mock on the Speedis host",
     "load_generator": "Loopback oha on the Speedis host",
     "redis_image": "redis:8.4.3-alpine",
+    "benchmark": "${benchmark}",
     "whole_run_cpu_steal_ticks": steal_ticks,
     "whole_run_cpu_ticks": total_ticks,
 }

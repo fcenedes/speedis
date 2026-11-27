@@ -1,4 +1,4 @@
-use std::{env, fs, path::PathBuf, sync::OnceLock};
+use std::{env, fs, num::NonZeroUsize, path::PathBuf, sync::OnceLock};
 
 use anyhow::{Context, Result, bail};
 use serde::{Deserialize, de::DeserializeOwned};
@@ -121,6 +121,7 @@ pub(crate) struct Breaker {
 #[serde(rename_all = "camelCase")]
 pub(crate) struct Redis {
     pub redis_options: Value,
+    pub read_connections: NonZeroUsize,
     pub redis_timeout: Option<i64>,
     pub redis_breaker: bool,
     pub redis_breaker_options: Option<Breaker>,
@@ -401,7 +402,8 @@ pub(crate) async fn load(local: Option<Main>) -> Result<(Main, Vec<Origin>)> {
             .collect::<Vec<_>>();
         (main, sources)
     } else {
-        let store = Store::connect(configuration_store()?, Some(5_000), None).await?;
+        let store =
+            Store::connect(configuration_store()?, Some(5_000), None, NonZeroUsize::MIN).await?;
         let key =
             env::var("SPEEDIS_CONFIG_KEY").unwrap_or_else(|_| "speedis:config:main".to_owned());
         let value = store

@@ -4,6 +4,17 @@ variable "region" {
   default     = "eu-west-3"
 }
 
+variable "benchmark" {
+  description = "Benchmark to run on the Speedis host."
+  type        = string
+  default     = "comparison"
+
+  validation {
+    condition     = contains(["comparison", "redis-connections"], var.benchmark)
+    error_message = "Use comparison or redis-connections."
+  }
+}
+
 variable "revision" {
   description = "Published Speedis Git commit to compile on the benchmark host."
   type        = string

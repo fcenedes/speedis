@@ -380,6 +380,8 @@ async fn cache_redisjson_parity_revalidation_purge_private_and_coalescing() {
         }
     });
     let first = make_proxy(cfg.clone(), None).await;
+    let mut cfg = cfg;
+    cfg["redis"]["readConnections"] = json!(4);
     let second = make_proxy(cfg, None).await;
 
     let client = redis::Client::open(redis_url).unwrap();

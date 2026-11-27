@@ -27,3 +27,7 @@ terraform -chdir=bench/aws destroy
 The bootstrap compiles both Rust binaries on the Speedis instance with `RUSTFLAGS="-C target-cpu=native" cargo build --release --locked --bins`. It validates both compiler fingerprints and records the binary hashes. Results and progress are read from the EC2 serial console by the fetch command.
 
 The instances automatically terminate after 45 minutes. Destroy the Terraform configuration after retrieving results to remove the security groups, their rules, and the launch template.
+
+## Rust Redis connection sweep
+
+Set `TF_VAR_benchmark=redis-connections` before applying and destroying the configuration. This runs Speedis with four Tokio workers and 1, 2, and 4 Redis read connections per origin. It measures warm hits over all three client protocols, verifies the physical socket count with Redis, and records Redis command time and main-thread CPU. The default `comparison` mode runs the original JavaScript and Rust comparison.

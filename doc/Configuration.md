@@ -419,6 +419,7 @@ Speedis uses a reconnecting RESP3 connection to Redis with RedisJSON. Configure 
 |---|---|---|
 | `redisOptions` | Required | Set `url` to a `redis://` or `rediss://` URL. The alternative fields are `socket.host`, `socket.port`, `socket.path` (Unix), `socket.tls`, `username`, `password`, and `database`. |
 | `redisTimeout` | — | Timeout for an individual Redis command in milliseconds. |
+| `readConnections` | `1` | Number of independent multiplexed connections serving cache reads for this origin. The first connection also handles writes, locks, purges, and counters. Accepts 1–64. |
 | `redisBreaker` | `false` | Enable the Redis circuit breaker. |
 | `redisBreakerOptions` | — | Required when the breaker is enabled. See [Circuit-breaker options](#circuit-breaker-options). |
 | `disableOriginOnRedisOutage` | `false` | Return HTTP 503 with `CACHE_REDIS_OUTAGE` while the Redis breaker is open. |

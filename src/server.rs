@@ -105,7 +105,7 @@ impl Site {
                     .then_some(redis.redis_breaker_options)
                     .flatten();
                 Some(
-                    Store::connect(client, redis.redis_timeout, breaker)
+                    Store::connect(client, redis.redis_timeout, breaker, redis.read_connections)
                         .await
                         .context("Connecting to origin Redis")?,
                 )

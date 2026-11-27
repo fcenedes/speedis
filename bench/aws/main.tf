@@ -123,6 +123,7 @@ resource "aws_instance" "speedis" {
     instance_type       = var.speedis_instance_type
     region              = var.region
     ami                 = data.aws_ssm_parameter.ami.insecure_value
+    benchmark           = var.benchmark
   })
 
   launch_template {
