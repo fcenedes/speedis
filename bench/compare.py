@@ -43,14 +43,16 @@ def port():
 
 
 def ready(check, process=None):
+    last = None
     for _ in range(120):
         try:
             return check()
-        except (OSError, subprocess.CalledProcessError, ValueError):
+        except (OSError, subprocess.CalledProcessError, ValueError) as error:
+            last = error
             if process is not None and process.poll() is not None:
                 raise RuntimeError(f"Server exited with status {process.returncode}") from None
             time.sleep(0.1)
-    raise RuntimeError("Service did not become ready")
+    raise RuntimeError(f"Service did not become ready: {last}")
 
 
 @contextlib.contextmanager
@@ -138,9 +140,14 @@ def verify_redis(fixture):
 def request(url, protocol, tls):
     if protocol != "http1":
         version = "--http2" if protocol == "https2" else "--http1.1"
-        response = output("curl", "--silent", "--show-error", "--fail", "--max-time", "2",
-                          version, "--cacert", tls["ca"], "--dump-header", "-",
-                          "-H", f"X-Mocks-Cache-Control: {CACHE_HEADER}", url)
+        try:
+            response = output("curl", "--silent", "--show-error", "--fail-with-body", "--max-time", "2",
+                              version, "--cacert", tls["ca"], "--dump-header", "-",
+                              "-H", f"X-Mocks-Cache-Control: {CACHE_HEADER}", url)
+        except subprocess.CalledProcessError as error:
+            if error.returncode == 22:
+                raise ValueError(f"HTTP readiness probe failed: {error.stdout[-1200:]}") from error
+            raise
         headers, body = response.split("\n\n", 1)
         expected = "HTTP/2 " if protocol == "https2" else "HTTP/1.1 "
         if not headers.startswith(expected):
@@ -196,9 +203,10 @@ def config(working_dir, proxy, metrics, workers, origin, cache, protocol, tls):
     (origins / "benchmark.json").write_text(json.dumps({
         "id": cache.namespace,
         "prefix": "/bench",
+        "exposeErrors": True,
         "origin": {
             "http1xOptions": {"host": "127.0.0.1", "port": origin},
-            "headersToExclude": ["host"],
+            "headersToForward": ["x-mocks-cache-control"],
             "originTimeout": 3000,
         },
         "cache": {
