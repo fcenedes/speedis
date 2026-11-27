@@ -132,7 +132,11 @@ cargo test --locked
 
 Run [the Docker Compose demo](./doc/Docker.md) with RedisJSON, a TLS-enabled mock origin, HAProxy, and Prometheus. For an existing RedisJSON instance and upstreams, edit the JSON configuration and run `cargo run --release --locked`. The default traffic and metrics ports are 3001 and 3003.
 
-[Configuration compatibility](./doc/Configuration.md) · [Rust versus JavaScript benchmark](./bench/README.md)
+[Configuration compatibility](./doc/Configuration.md)
+
+## Benchmarks
+
+The two-host AWS comparison measures Rust and the original JavaScript implementation with one and four workers over HTTP/1.1, HTTPS/HTTP/1.1, and HTTPS/HTTP/2. [Full report and charts](./bench/aws/results-aed8ecf-2026-11-27/README.md) · [Raw samples](./bench/aws/results-aed8ecf-2026-11-27/samples.json) · [Rerun the benchmark](./bench/README.md)
 
 ## Known Limitations and RFC 9111 Compliance
 

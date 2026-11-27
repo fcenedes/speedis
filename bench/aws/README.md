@@ -4,7 +4,7 @@ Terraform creates two temporary Amazon Linux EC2 instances on the same subnet. O
 
 The run covers cleartext HTTP/1.1, TLS with HTTP/1.1, and TLS with HTTP/2 on the client-facing listener. Both HTTPS variants use the same generated certificate and load-test trust root. The mock origin uses loopback HTTP/1.1 in each run. Each proxy runs separately with one and four workers, 64 connections, and three five-second samples per workload and protocol.
 
-[Measured AWS results](./results-2026-11-27.md)
+[AWS comparison with the two-connection Rust default](./results-aed8ecf-2026-11-27/README.md) · [Earlier AWS comparison](./results-2026-11-27.md)
 
 ## Run
 

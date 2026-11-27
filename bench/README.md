@@ -6,7 +6,7 @@ The baseline is Speedis 2.6.1 at [`e7a522a`](https://github.com/fcenedes/speedis
 
 ## Two-host AWS run
 
-Run Speedis and RedisJSON on separate EC2 instances and test HTTP/1.1, HTTPS with HTTP/1.1, and HTTPS with HTTP/2. The Speedis VM compiles the Rust release binaries for its own CPU. [Terraform instructions](./aws/README.md) · [AWS benchmark results](./aws/results-2026-11-27.md)
+Run Speedis and RedisJSON on separate EC2 instances and test HTTP/1.1, HTTPS with HTTP/1.1, and HTTPS with HTTP/2. The Speedis VM compiles the Rust release binaries for its own CPU. [Terraform instructions](./aws/README.md) · [AWS benchmark report and charts](./aws/results-aed8ecf-2026-11-27/README.md)
 
 ## Run locally
 
