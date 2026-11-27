@@ -4,9 +4,11 @@ Terraform creates two temporary Amazon Linux EC2 instances on the same subnet. O
 
 The run covers cleartext HTTP/1.1, TLS with HTTP/1.1, and TLS with HTTP/2 on the client-facing listener. Both HTTPS variants use the same generated certificate and load-test trust root. The mock origin uses loopback HTTP/1.1 in each run. Each proxy runs separately with one and four workers, 64 connections, and three five-second samples per workload and protocol.
 
+[Measured AWS results](./results-2026-11-27.md)
+
 ## Run
 
-Use AWS credentials with EC2 and SSM public parameter access, Terraform 1.5 or later, and Python 3. Choose an existing AWS subnet with outbound Internet access in the region you configure. `revision` must be a published commit with the benchmark harness.
+Use AWS credentials with EC2 and SSM public parameter access, Terraform 1.5 or later, and Python 3. Choose an existing AWS subnet with outbound Internet access in the region you configure. `revision` must be a published commit with the benchmark harness. The measured deployment used OpenTofu 1.11.7 through the `terraform` command on the workstation. The configuration was also validated with HashiCorp Terraform 1.13.5.
 
 From the repository root, set the subnet and publish the revision you want to test before starting the AWS run.
 

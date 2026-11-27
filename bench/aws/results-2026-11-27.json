@@ -1,0 +1,4088 @@
+{
+  "versions": {
+    "node": "v26.13.1",
+    "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+    "oha": "oha 1.10.0",
+    "os": "Linux-6.18.62-127.179.amzn2023.x86_64-x86_64-with-glibc2.34",
+    "baseline": "e7a522a92516ec9a5a7edf99b3733564b3559458",
+    "redis": "8.4.3"
+  },
+  "seconds": 5,
+  "connections": 64,
+  "results": [
+    {
+      "protocol": "http1",
+      "workers": 1,
+      "scenario": "forward",
+      "implementation": "javascript",
+      "samples": [
+        {
+          "upstream": 84398,
+          "redis_keys_added": 0,
+          "oha": {
+            "summary": {
+              "successRate": 1.0,
+              "total": 5.004725547,
+              "slowest": 0.106544916,
+              "fastest": 0.001594011,
+              "average": 0.003770039699329367,
+              "requestsPerSec": 16863.661994530547,
+              "totalData": 4219900,
+              "sizePerRequest": 50,
+              "sizePerSec": 843183.0997265273
+            },
+            "latencyPercentiles": {
+              "p10": 0.002830954,
+              "p25": 0.003225434,
+              "p50": 0.003669518,
+              "p75": 0.004162261,
+              "p90": 0.004610921,
+              "p95": 0.00487682,
+              "p99": 0.005722851,
+              "p99.9": 0.007360043,
+              "p99.99": 0.093283113
+            },
+            "statusCodeDistribution": {
+              "200": 84398
+            },
+            "errorDistribution": {}
+          },
+          "round": 1
+        },
+        {
+          "upstream": 84532,
+          "redis_keys_added": 0,
+          "oha": {
+            "summary": {
+              "successRate": 1.0,
+              "total": 5.005521978,
+              "slowest": 0.223743522,
+              "fastest": 0.001175239,
+              "average": 0.0037797604006529766,
+              "requestsPerSec": 16887.749244040977,
+              "totalData": 4226600,
+              "sizePerRequest": 50,
+              "sizePerSec": 844387.4622020489
+            },
+            "latencyPercentiles": {
+              "p10": 0.002936919,
+              "p25": 0.003191486,
+              "p50": 0.003599202,
+              "p75": 0.003989222,
+              "p90": 0.00437404,
+              "p95": 0.004642361,
+              "p99": 0.005417737,
+              "p99.9": 0.040434914,
+              "p99.99": 0.20568718
+            },
+            "statusCodeDistribution": {
+              "200": 84532
+            },
+            "errorDistribution": {}
+          },
+          "round": 2
+        },
+        {
+          "upstream": 77807,
+          "redis_keys_added": 0,
+          "oha": {
+            "summary": {
+              "successRate": 1.0,
+              "total": 5.005979128,
+              "slowest": 0.091384021,
+              "fastest": 0.001646796,
+              "average": 0.0040973503067204655,
+              "requestsPerSec": 15542.813505713842,
+              "totalData": 3890350,
+              "sizePerRequest": 50,
+              "sizePerSec": 777140.6752856921
+            },
+            "latencyPercentiles": {
+              "p10": 0.003251513,
+              "p25": 0.003584417,
+              "p50": 0.004012573,
+              "p75": 0.004428231,
+              "p90": 0.004866884,
+              "p95": 0.005140528,
+              "p99": 0.006144344,
+              "p99.9": 0.007521325,
+              "p99.99": 0.067257357
+            },
+            "statusCodeDistribution": {
+              "200": 77807
+            },
+            "errorDistribution": {}
+          },
+          "round": 3
+        }
+      ]
+    },
+    {
+      "protocol": "http1",
+      "workers": 1,
+      "scenario": "forward",
+      "implementation": "rust",
+      "samples": [
+        {
+          "upstream": 174291,
+          "redis_keys_added": 0,
+          "oha": {
+            "summary": {
+              "successRate": 1.0,
+              "total": 5.003254658,
+              "slowest": 0.140152854,
+              "fastest": 5.9527e-05,
+              "average": 0.001829665060008829,
+              "requestsPerSec": 34835.5244563288,
+              "totalData": 8714550,
+              "sizePerRequest": 50,
+              "sizePerSec": 1741776.22281644
+            },
+            "latencyPercentiles": {
+              "p10": 0.001618265,
+              "p25": 0.001738412,
+              "p50": 0.00184508,
+              "p75": 0.001925814,
+              "p90": 0.001985639,
+              "p95": 0.002025717,
+              "p99": 0.002112842,
+              "p99.9": 0.002289471,
+              "p99.99": 0.138158235
+            },
+            "statusCodeDistribution": {
+              "200": 174291
+            },
+            "errorDistribution": {}
+          },
+          "round": 1
+        },
+        {
+          "upstream": 173807,
+          "redis_keys_added": 0,
+          "oha": {
+            "summary": {
+              "successRate": 1.0,
+              "total": 5.003172676,
+              "slowest": 0.162014735,
+              "fastest": 6.2075e-05,
+              "average": 0.0018348439890050268,
+              "requestsPerSec": 34739.35665537681,
+              "totalData": 8690350,
+              "sizePerRequest": 50,
+              "sizePerSec": 1736967.8327688405
+            },
+            "latencyPercentiles": {
+              "p10": 0.001603846,
+              "p25": 0.00172035,
+              "p50": 0.001821083,
+              "p75": 0.001902869,
+              "p90": 0.00196852,
+              "p95": 0.002008809,
+              "p99": 0.002103097,
+              "p99.9": 0.002354347,
+              "p99.99": 0.161965767
+            },
+            "statusCodeDistribution": {
+              "200": 173807
+            },
+            "errorDistribution": {}
+          },
+          "round": 2
+        },
+        {
+          "upstream": 178269,
+          "redis_keys_added": 0,
+          "oha": {
+            "summary": {
+              "successRate": 1.0,
+              "total": 5.003218994,
+              "slowest": 0.030064996,
+              "fastest": 6.1457e-05,
+              "average": 0.0017912967710762798,
+              "requestsPerSec": 35630.86089451314,
+              "totalData": 8913450,
+              "sizePerRequest": 50,
+              "sizePerSec": 1781543.0447256572
+            },
+            "latencyPercentiles": {
+              "p10": 0.001638896,
+              "p25": 0.001748487,
+              "p50": 0.001830018,
+              "p75": 0.001903939,
+              "p90": 0.001965755,
+              "p95": 0.002003319,
+              "p99": 0.002086956,
+              "p99.9": 0.002224889,
+              "p99.99": 0.029692528
+            },
+            "statusCodeDistribution": {
+              "200": 178269
+            },
+            "errorDistribution": {}
+          },
+          "round": 3
+        }
+      ]
+    },
+    {
+      "protocol": "http1",
+      "workers": 1,
+      "scenario": "miss",
+      "implementation": "javascript",
+      "samples": [
+        {
+          "upstream": 50794,
+          "redis_keys_added": 50794,
+          "oha": {
+            "summary": {
+              "successRate": 1.0,
+              "total": 5.007106692,
+              "slowest": 0.081193153,
+              "fastest": 0.002965884,
+              "average": 0.0062808791780525185,
+              "requestsPerSec": 10144.38140117027,
+              "totalData": 3961932,
+              "sizePerRequest": 78,
+              "sizePerSec": 791261.7492912812
+            },
+            "latencyPercentiles": {
+              "p10": 0.004864884,
+              "p25": 0.005346577,
+              "p50": 0.005899591,
+              "p75": 0.0066069,
+              "p90": 0.007459527,
+              "p95": 0.008046628,
+              "p99": 0.013380295,
+              "p99.9": 0.057225708,
+              "p99.99": 0.0660818
+            },
+            "statusCodeDistribution": {
+              "200": 50794
+            },
+            "errorDistribution": {}
+          },
+          "round": 1
+        },
+        {
+          "upstream": 51553,
+          "redis_keys_added": 51553,
+          "oha": {
+            "summary": {
+              "successRate": 1.0,
+              "total": 5.006279259,
+              "slowest": 0.095295487,
+              "fastest": 0.00312461,
+              "average": 0.006173093531181478,
+              "requestsPerSec": 10297.66765553899,
+              "totalData": 4021134,
+              "sizePerRequest": 78,
+              "sizePerSec": 803218.0771320411
+            },
+            "latencyPercentiles": {
+              "p10": 0.004907457,
+              "p25": 0.005370756,
+              "p50": 0.005882262,
+              "p75": 0.006447685,
+              "p90": 0.007313895,
+              "p95": 0.007783628,
+              "p99": 0.008971765,
+              "p99.9": 0.092019046,
+              "p99.99": 0.095211631
+            },
+            "statusCodeDistribution": {
+              "200": 51553
+            },
+            "errorDistribution": {}
+          },
+          "round": 2
+        },
+        {
+          "upstream": 51879,
+          "redis_keys_added": 51879,
+          "oha": {
+            "summary": {
+              "successRate": 1.0,
+              "total": 5.005510087,
+              "slowest": 0.087008344,
+              "fastest": 0.003257395,
+              "average": 0.006147034381734417,
+              "requestsPerSec": 10364.378274800987,
+              "totalData": 4046562,
+              "sizePerRequest": 78,
+              "sizePerSec": 808421.505434477
+            },
+            "latencyPercentiles": {
+              "p10": 0.004871551,
+              "p25": 0.005316012,
+              "p50": 0.005764399,
+              "p75": 0.006367795,
+              "p90": 0.007270433,
+              "p95": 0.007822349,
+              "p99": 0.008950054,
+              "p99.9": 0.083221888,
+              "p99.99": 0.08691308
+            },
+            "statusCodeDistribution": {
+              "200": 51879
+            },
+            "errorDistribution": {}
+          },
+          "round": 3
+        }
+      ]
+    },
+    {
+      "protocol": "http1",
+      "workers": 1,
+      "scenario": "miss",
+      "implementation": "rust",
+      "samples": [
+        {
+          "upstream": 106803,
+          "redis_keys_added": 106803,
+          "oha": {
+            "summary": {
+              "successRate": 1.0,
+              "total": 5.005001045,
+              "slowest": 0.037484713,
+              "fastest": 0.001296492,
+              "average": 0.0029873059113507774,
+              "requestsPerSec": 21339.256283811625,
+              "totalData": 8330634,
+              "sizePerRequest": 78,
+              "sizePerSec": 1664461.9901373067
+            },
+            "latencyPercentiles": {
+              "p10": 0.002507268,
+              "p25": 0.002729704,
+              "p50": 0.002958753,
+              "p75": 0.003205521,
+              "p90": 0.003472735,
+              "p95": 0.003648348,
+              "p99": 0.004011472,
+              "p99.9": 0.004494835,
+              "p99.99": 0.036737286
+            },
+            "statusCodeDistribution": {
+              "200": 106803
+            },
+            "errorDistribution": {}
+          },
+          "round": 1
+        },
+        {
+          "upstream": 106694,
+          "redis_keys_added": 106694,
+          "oha": {
+            "summary": {
+              "successRate": 1.0,
+              "total": 5.004967078,
+              "slowest": 0.043814065,
+              "fastest": 0.000794537,
+              "average": 0.002989222133634478,
+              "requestsPerSec": 21317.622741014162,
+              "totalData": 8322132,
+              "sizePerRequest": 78,
+              "sizePerSec": 1662774.5737991047
+            },
+            "latencyPercentiles": {
+              "p10": 0.002491423,
+              "p25": 0.002729039,
+              "p50": 0.002969895,
+              "p75": 0.003228616,
+              "p90": 0.003493114,
+              "p95": 0.003668031,
+              "p99": 0.004007986,
+              "p99.9": 0.004506281,
+              "p99.99": 0.043171897
+            },
+            "statusCodeDistribution": {
+              "200": 106694
+            },
+            "errorDistribution": {}
+          },
+          "round": 2
+        },
+        {
+          "upstream": 108359,
+          "redis_keys_added": 108359,
+          "oha": {
+            "summary": {
+              "successRate": 1.0,
+              "total": 5.004241566,
+              "slowest": 0.094926302,
+              "fastest": 0.001262696,
+              "average": 0.002945023892486997,
+              "requestsPerSec": 21653.431108565313,
+              "totalData": 8452002,
+              "sizePerRequest": 78,
+              "sizePerSec": 1688967.6264680943
+            },
+            "latencyPercentiles": {
+              "p10": 0.002438461,
+              "p25": 0.002659118,
+              "p50": 0.002879767,
+              "p75": 0.003117284,
+              "p90": 0.003371463,
+              "p95": 0.003552717,
+              "p99": 0.003953141,
+              "p99.9": 0.007211362,
+              "p99.99": 0.094461973
+            },
+            "statusCodeDistribution": {
+              "200": 108359
+            },
+            "errorDistribution": {}
+          },
+          "round": 3
+        }
+      ]
+    },
+    {
+      "protocol": "http1",
+      "workers": 1,
+      "scenario": "warm",
+      "implementation": "javascript",
+      "samples": [
+        {
+          "upstream": 0,
+          "redis_keys_added": 0,
+          "oha": {
+            "summary": {
+              "successRate": 1.0,
+              "total": 5.003310696,
+              "slowest": 0.051118275,
+              "fastest": 0.000653218,
+              "average": 0.002622638750643097,
+              "requestsPerSec": 24319.29723998096,
+              "totalData": 5353788,
+              "sizePerRequest": 44,
+              "sizePerSec": 1070049.078559162
+            },
+            "latencyPercentiles": {
+              "p10": 0.002032366,
+              "p25": 0.002363662,
+              "p50": 0.002595839,
+              "p75": 0.002761722,
+              "p90": 0.00293854,
+              "p95": 0.003284842,
+              "p99": 0.003951331,
+              "p99.9": 0.041847505,
+              "p99.99": 0.051024412
+            },
+            "statusCodeDistribution": {
+              "200": 121677
+            },
+            "errorDistribution": {}
+          },
+          "round": 1
+        },
+        {
+          "upstream": 0,
+          "redis_keys_added": 0,
+          "oha": {
+            "summary": {
+              "successRate": 1.0,
+              "total": 5.002171694,
+              "slowest": 0.058434184,
+              "fastest": 0.000667486,
+              "average": 0.0025834376816558317,
+              "requestsPerSec": 24682.679354668307,
+              "totalData": 5432548,
+              "sizePerRequest": 44,
+              "sizePerSec": 1086037.8916054056
+            },
+            "latencyPercentiles": {
+              "p10": 0.001992249,
+              "p25": 0.002353451,
+              "p50": 0.002569159,
+              "p75": 0.002728939,
+              "p90": 0.002907623,
+              "p95": 0.003352988,
+              "p99": 0.004016766,
+              "p99.9": 0.008261899,
+              "p99.99": 0.058386911
+            },
+            "statusCodeDistribution": {
+              "200": 123467
+            },
+            "errorDistribution": {}
+          },
+          "round": 2
+        },
+        {
+          "upstream": 0,
+          "redis_keys_added": 0,
+          "oha": {
+            "summary": {
+              "successRate": 1.0,
+              "total": 5.003939075,
+              "slowest": 0.092435898,
+              "fastest": 0.000993231,
+              "average": 0.0027861555525159386,
+              "requestsPerSec": 22915.94647362888,
+              "totalData": 5045480,
+              "sizePerRequest": 44,
+              "sizePerSec": 1008301.6448396706
+            },
+            "latencyPercentiles": {
+              "p10": 0.002225029,
+              "p25": 0.002513265,
+              "p50": 0.002690026,
+              "p75": 0.002848703,
+              "p90": 0.003212786,
+              "p95": 0.003721854,
+              "p99": 0.004370364,
+              "p99.9": 0.049127774,
+              "p99.99": 0.081282735
+            },
+            "statusCodeDistribution": {
+              "200": 114670
+            },
+            "errorDistribution": {}
+          },
+          "round": 3
+        }
+      ]
+    },
+    {
+      "protocol": "http1",
+      "workers": 1,
+      "scenario": "warm",
+      "implementation": "rust",
+      "samples": [
+        {
+          "upstream": 0,
+          "redis_keys_added": 0,
+          "oha": {
+            "summary": {
+              "successRate": 1.0,
+              "total": 5.00372066,
+              "slowest": 0.116867523,
+              "fastest": 0.000379523,
+              "average": 0.0012333668988191095,
+              "requestsPerSec": 51431.92785666017,
+              "totalData": 11323444,
+              "sizePerRequest": 44,
+              "sizePerSec": 2263004.8256930476
+            },
+            "latencyPercentiles": {
+              "p10": 0.000982797,
+              "p25": 0.001096548,
+              "p50": 0.001206943,
+              "p75": 0.001328196,
+              "p90": 0.00149853,
+              "p95": 0.001607351,
+              "p99": 0.001824022,
+              "p99.9": 0.002029126,
+              "p99.99": 0.116223421
+            },
+            "statusCodeDistribution": {
+              "200": 257351
+            },
+            "errorDistribution": {}
+          },
+          "round": 1
+        },
+        {
+          "upstream": 0,
+          "redis_keys_added": 0,
+          "oha": {
+            "summary": {
+              "successRate": 1.0,
+              "total": 5.003224264,
+              "slowest": 0.075986559,
+              "fastest": 0.000337272,
+              "average": 0.0011752792668690184,
+              "requestsPerSec": 54126.49637725694,
+              "totalData": 11915508,
+              "sizePerRequest": 44,
+              "sizePerSec": 2381565.840599305
+            },
+            "latencyPercentiles": {
+              "p10": 0.000937971,
+              "p25": 0.001051433,
+              "p50": 0.001162416,
+              "p75": 0.001272612,
+              "p90": 0.001413958,
+              "p95": 0.001533762,
+              "p99": 0.00178337,
+              "p99.9": 0.002019413,
+              "p99.99": 0.002281826
+            },
+            "statusCodeDistribution": {
+              "200": 270807
+            },
+            "errorDistribution": {}
+          },
+          "round": 2
+        },
+        {
+          "upstream": 0,
+          "redis_keys_added": 0,
+          "oha": {
+            "summary": {
+              "successRate": 1.0,
+              "total": 5.003243035,
+              "slowest": 0.096053027,
+              "fastest": 0.000327032,
+              "average": 0.001194363034400865,
+              "requestsPerSec": 53440.73796327186,
+              "totalData": 11764588,
+              "sizePerRequest": 44,
+              "sizePerSec": 2351392.4703839617
+            },
+            "latencyPercentiles": {
+              "p10": 0.00096364,
+              "p25": 0.001076865,
+              "p50": 0.001180109,
+              "p75": 0.001281864,
+              "p90": 0.001444473,
+              "p95": 0.001552233,
+              "p99": 0.001772304,
+              "p99.9": 0.002004117,
+              "p99.99": 0.026146495
+            },
+            "statusCodeDistribution": {
+              "200": 267377
+            },
+            "errorDistribution": {}
+          },
+          "round": 3
+        }
+      ]
+    },
+    {
+      "protocol": "http1",
+      "workers": 4,
+      "scenario": "forward",
+      "implementation": "javascript",
+      "samples": [
+        {
+          "upstream": 240732,
+          "redis_keys_added": 0,
+          "oha": {
+            "summary": {
+              "successRate": 1.0,
+              "total": 5.003107971,
+              "slowest": 0.045213655,
+              "fastest": 0.000172246,
+              "average": 0.001325161737197374,
+              "requestsPerSec": 48116.49106822763,
+              "totalData": 12036600,
+              "sizePerRequest": 50,
+              "sizePerSec": 2405824.553411382
+            },
+            "latencyPercentiles": {
+              "p10": 0.000918241,
+              "p25": 0.001054977,
+              "p50": 0.001256849,
+              "p75": 0.001517889,
+              "p90": 0.00176909,
+              "p95": 0.001976123,
+              "p99": 0.002346161,
+              "p99.9": 0.003607931,
+              "p99.99": 0.043804488
+            },
+            "statusCodeDistribution": {
+              "200": 240732
+            },
+            "errorDistribution": {}
+          },
+          "round": 1
+        },
+        {
+          "upstream": 218947,
+          "redis_keys_added": 0,
+          "oha": {
+            "summary": {
+              "successRate": 1.0,
+              "total": 5.003954631,
+              "slowest": 0.064416486,
+              "fastest": 0.000170732,
+              "average": 0.001455809604963745,
+              "requestsPerSec": 43754.793187692274,
+              "totalData": 10947350,
+              "sizePerRequest": 50,
+              "sizePerSec": 2187739.6593846134
+            },
+            "latencyPercentiles": {
+              "p10": 0.000941021,
+              "p25": 0.001113381,
+              "p50": 0.00132724,
+              "p75": 0.001618163,
+              "p90": 0.002010397,
+              "p95": 0.002284309,
+              "p99": 0.004073736,
+              "p99.9": 0.008701503,
+              "p99.99": 0.057668744
+            },
+            "statusCodeDistribution": {
+              "200": 218947
+            },
+            "errorDistribution": {}
+          },
+          "round": 2
+        },
+        {
+          "upstream": 208850,
+          "redis_keys_added": 0,
+          "oha": {
+            "summary": {
+              "successRate": 1.0,
+              "total": 5.002659936,
+              "slowest": 0.065399429,
+              "fastest": 0.000139504,
+              "average": 0.0015250282629351221,
+              "requestsPerSec": 41747.79070971416,
+              "totalData": 10442500,
+              "sizePerRequest": 50,
+              "sizePerSec": 2087389.5354857077
+            },
+            "latencyPercentiles": {
+              "p10": 0.001019376,
+              "p25": 0.001186542,
+              "p50": 0.001503701,
+              "p75": 0.001809028,
+              "p90": 0.002019512,
+              "p95": 0.002147154,
+              "p99": 0.002733469,
+              "p99.9": 0.003732181,
+              "p99.99": 0.064982772
+            },
+            "statusCodeDistribution": {
+              "200": 208850
+            },
+            "errorDistribution": {}
+          },
+          "round": 3
+        }
+      ]
+    },
+    {
+      "protocol": "http1",
+      "workers": 4,
+      "scenario": "forward",
+      "implementation": "rust",
+      "samples": [
+        {
+          "upstream": 347885,
+          "redis_keys_added": 0,
+          "oha": {
+            "summary": {
+              "successRate": 1.0,
+              "total": 5.00286954,
+              "slowest": 0.065042704,
+              "fastest": 8.7538e-05,
+              "average": 0.0009152780623251794,
+              "requestsPerSec": 69537.09210654332,
+              "totalData": 17394250,
+              "sizePerRequest": 50,
+              "sizePerSec": 3476854.605327166
+            },
+            "latencyPercentiles": {
+              "p10": 0.000630888,
+              "p25": 0.000765133,
+              "p50": 0.000907723,
+              "p75": 0.001047664,
+              "p90": 0.001174813,
+              "p95": 0.001251207,
+              "p99": 0.001398213,
+              "p99.9": 0.001577019,
+              "p99.99": 0.044944479
+            },
+            "statusCodeDistribution": {
+              "200": 347885
+            },
+            "errorDistribution": {}
+          },
+          "round": 1
+        },
+        {
+          "upstream": 350043,
+          "redis_keys_added": 0,
+          "oha": {
+            "summary": {
+              "successRate": 1.0,
+              "total": 5.002387147,
+              "slowest": 0.075992545,
+              "fastest": 8.5121e-05,
+              "average": 0.0009100946230491729,
+              "requestsPerSec": 69975.19178617065,
+              "totalData": 17502150,
+              "sizePerRequest": 50,
+              "sizePerSec": 3498759.589308532
+            },
+            "latencyPercentiles": {
+              "p10": 0.000637979,
+              "p25": 0.00076227,
+              "p50": 0.000899368,
+              "p75": 0.001036241,
+              "p90": 0.00116088,
+              "p95": 0.001236845,
+              "p99": 0.0013812,
+              "p99.9": 0.00155405,
+              "p99.99": 0.053718495
+            },
+            "statusCodeDistribution": {
+              "200": 350043
+            },
+            "errorDistribution": {}
+          },
+          "round": 2
+        },
+        {
+          "upstream": 340777,
+          "redis_keys_added": 0,
+          "oha": {
+            "summary": {
+              "successRate": 1.0,
+              "total": 5.003234732,
+              "slowest": 0.128362426,
+              "fastest": 8.5642e-05,
+              "average": 0.0009354943732147308,
+              "requestsPerSec": 68111.33561662363,
+              "totalData": 17038850,
+              "sizePerRequest": 50,
+              "sizePerSec": 3405566.7808311814
+            },
+            "latencyPercentiles": {
+              "p10": 0.000644108,
+              "p25": 0.000777541,
+              "p50": 0.000920937,
+              "p75": 0.001062593,
+              "p90": 0.00119025,
+              "p95": 0.00126658,
+              "p99": 0.001415076,
+              "p99.9": 0.001593721,
+              "p99.99": 0.081065077
+            },
+            "statusCodeDistribution": {
+              "200": 340777
+            },
+            "errorDistribution": {}
+          },
+          "round": 3
+        }
+      ]
+    },
+    {
+      "protocol": "http1",
+      "workers": 4,
+      "scenario": "miss",
+      "implementation": "javascript",
+      "samples": [
+        {
+          "upstream": 97039,
+          "redis_keys_added": 97039,
+          "oha": {
+            "summary": {
+              "successRate": 1.0,
+              "total": 5.005315682,
+              "slowest": 0.06796858,
+              "fastest": 0.001478653,
+              "average": 0.003282917307628907,
+              "requestsPerSec": 19387.188773920774,
+              "totalData": 7569042,
+              "sizePerRequest": 78,
+              "sizePerSec": 1512200.7243658204
+            },
+            "latencyPercentiles": {
+              "p10": 0.002312213,
+              "p25": 0.002608541,
+              "p50": 0.003030035,
+              "p75": 0.003554632,
+              "p90": 0.004369514,
+              "p95": 0.005176067,
+              "p99": 0.007406678,
+              "p99.9": 0.012807738,
+              "p99.99": 0.0672897
+            },
+            "statusCodeDistribution": {
+              "200": 97039
+            },
+            "errorDistribution": {}
+          },
+          "round": 1
+        },
+        {
+          "upstream": 106109,
+          "redis_keys_added": 106109,
+          "oha": {
+            "summary": {
+              "successRate": 1.0,
+              "total": 5.003965345,
+              "slowest": 0.066477118,
+              "fastest": 0.001077201,
+              "average": 0.003000995497111435,
+              "requestsPerSec": 21204.982985348794,
+              "totalData": 8276502,
+              "sizePerRequest": 78,
+              "sizePerSec": 1653988.6728572058
+            },
+            "latencyPercentiles": {
+              "p10": 0.002180462,
+              "p25": 0.0024886,
+              "p50": 0.002864799,
+              "p75": 0.003344913,
+              "p90": 0.003850295,
+              "p95": 0.004323913,
+              "p99": 0.005699859,
+              "p99.9": 0.007005897,
+              "p99.99": 0.065102068
+            },
+            "statusCodeDistribution": {
+              "200": 106109
+            },
+            "errorDistribution": {}
+          },
+          "round": 2
+        },
+        {
+          "upstream": 101536,
+          "redis_keys_added": 101536,
+          "oha": {
+            "summary": {
+              "successRate": 1.0,
+              "total": 5.005943237,
+              "slowest": 0.067756221,
+              "fastest": 0.00134734,
+              "average": 0.003138152033692463,
+              "requestsPerSec": 20283.090557145282,
+              "totalData": 7919808,
+              "sizePerRequest": 78,
+              "sizePerSec": 1582081.063457332
+            },
+            "latencyPercentiles": {
+              "p10": 0.002306752,
+              "p25": 0.00257422,
+              "p50": 0.002971638,
+              "p75": 0.003416242,
+              "p90": 0.004003546,
+              "p95": 0.00478221,
+              "p99": 0.006146445,
+              "p99.9": 0.008338012,
+              "p99.99": 0.063797543
+            },
+            "statusCodeDistribution": {
+              "200": 101536
+            },
+            "errorDistribution": {}
+          },
+          "round": 3
+        }
+      ]
+    },
+    {
+      "protocol": "http1",
+      "workers": 4,
+      "scenario": "miss",
+      "implementation": "rust",
+      "samples": [
+        {
+          "upstream": 169248,
+          "redis_keys_added": 169248,
+          "oha": {
+            "summary": {
+              "successRate": 1.0,
+              "total": 5.002864572,
+              "slowest": 0.055678731,
+              "fastest": 0.000748497,
+              "average": 0.0018812028183494052,
+              "requestsPerSec": 33830.21818084905,
+              "totalData": 13201344,
+              "sizePerRequest": 78,
+              "sizePerSec": 2638757.018106226
+            },
+            "latencyPercentiles": {
+              "p10": 0.001549377,
+              "p25": 0.001666962,
+              "p50": 0.00180966,
+              "p75": 0.001990709,
+              "p90": 0.002248434,
+              "p95": 0.002465541,
+              "p99": 0.00293537,
+              "p99.9": 0.003771922,
+              "p99.99": 0.054962933
+            },
+            "statusCodeDistribution": {
+              "200": 169248
+            },
+            "errorDistribution": {}
+          },
+          "round": 1
+        },
+        {
+          "upstream": 171732,
+          "redis_keys_added": 171732,
+          "oha": {
+            "summary": {
+              "successRate": 1.0,
+              "total": 5.003471769,
+              "slowest": 0.079492442,
+              "fastest": 0.00080659,
+              "average": 0.0018510611230638525,
+              "requestsPerSec": 34322.56799448727,
+              "totalData": 13395096,
+              "sizePerRequest": 78,
+              "sizePerSec": 2677160.303570007
+            },
+            "latencyPercentiles": {
+              "p10": 0.001537349,
+              "p25": 0.001653974,
+              "p50": 0.001794514,
+              "p75": 0.001964124,
+              "p90": 0.002183918,
+              "p95": 0.002382549,
+              "p99": 0.002915307,
+              "p99.9": 0.003553201,
+              "p99.99": 0.078794097
+            },
+            "statusCodeDistribution": {
+              "200": 171732
+            },
+            "errorDistribution": {}
+          },
+          "round": 2
+        },
+        {
+          "upstream": 167889,
+          "redis_keys_added": 167889,
+          "oha": {
+            "summary": {
+              "successRate": 1.0,
+              "total": 5.003176735,
+              "slowest": 0.040294027,
+              "fastest": 0.000837222,
+              "average": 0.001898029615144525,
+              "requestsPerSec": 33556.47999110709,
+              "totalData": 13095342,
+              "sizePerRequest": 78,
+              "sizePerSec": 2617405.4393063528
+            },
+            "latencyPercentiles": {
+              "p10": 0.001540929,
+              "p25": 0.001664376,
+              "p50": 0.001820886,
+              "p75": 0.002039958,
+              "p90": 0.002373966,
+              "p95": 0.002618261,
+              "p99": 0.003082463,
+              "p99.9": 0.003601845,
+              "p99.99": 0.004098655
+            },
+            "statusCodeDistribution": {
+              "200": 167889
+            },
+            "errorDistribution": {}
+          },
+          "round": 3
+        }
+      ]
+    },
+    {
+      "protocol": "http1",
+      "workers": 4,
+      "scenario": "warm",
+      "implementation": "javascript",
+      "samples": [
+        {
+          "upstream": 0,
+          "redis_keys_added": 0,
+          "oha": {
+            "summary": {
+              "successRate": 1.0,
+              "total": 5.002701164,
+              "slowest": 0.031479363,
+              "fastest": 0.000339847,
+              "average": 0.0009868297311790624,
+              "requestsPerSec": 64666.86483854105,
+              "totalData": 14234396,
+              "sizePerRequest": 44,
+              "sizePerSec": 2845342.0528958063
+            },
+            "latencyPercentiles": {
+              "p10": 0.000673755,
+              "p25": 0.000789687,
+              "p50": 0.000936773,
+              "p75": 0.001110184,
+              "p90": 0.00128074,
+              "p95": 0.001425849,
+              "p99": 0.002415396,
+              "p99.9": 0.00317355,
+              "p99.99": 0.028270228
+            },
+            "statusCodeDistribution": {
+              "200": 323509
+            },
+            "errorDistribution": {}
+          },
+          "round": 1
+        },
+        {
+          "upstream": 0,
+          "redis_keys_added": 0,
+          "oha": {
+            "summary": {
+              "successRate": 1.0,
+              "total": 5.032739938,
+              "slowest": 0.055254938,
+              "fastest": 0.000372345,
+              "average": 0.001051885032966866,
+              "requestsPerSec": 60290.419083442815,
+              "totalData": 13350744,
+              "sizePerRequest": 44,
+              "sizePerSec": 2652778.439671484
+            },
+            "latencyPercentiles": {
+              "p10": 0.000697918,
+              "p25": 0.000829,
+              "p50": 0.000980996,
+              "p75": 0.001158099,
+              "p90": 0.001365165,
+              "p95": 0.001549136,
+              "p99": 0.002511716,
+              "p99.9": 0.004946723,
+              "p99.99": 0.050359108
+            },
+            "statusCodeDistribution": {
+              "200": 303426
+            },
+            "errorDistribution": {}
+          },
+          "round": 2
+        },
+        {
+          "upstream": 0,
+          "redis_keys_added": 0,
+          "oha": {
+            "summary": {
+              "successRate": 1.0,
+              "total": 5.002715069,
+              "slowest": 0.062013527,
+              "fastest": 0.000372291,
+              "average": 0.0010657365185021933,
+              "requestsPerSec": 59792.93161299169,
+              "totalData": 13161588,
+              "sizePerRequest": 44,
+              "sizePerSec": 2630888.9909716346
+            },
+            "latencyPercentiles": {
+              "p10": 0.000691381,
+              "p25": 0.000807184,
+              "p50": 0.000960235,
+              "p75": 0.001156196,
+              "p90": 0.00140061,
+              "p95": 0.001710963,
+              "p99": 0.002866169,
+              "p99.9": 0.006079943,
+              "p99.99": 0.057055205
+            },
+            "statusCodeDistribution": {
+              "200": 299127
+            },
+            "errorDistribution": {}
+          },
+          "round": 3
+        }
+      ]
+    },
+    {
+      "protocol": "http1",
+      "workers": 4,
+      "scenario": "warm",
+      "implementation": "rust",
+      "samples": [
+        {
+          "upstream": 0,
+          "redis_keys_added": 0,
+          "oha": {
+            "summary": {
+              "successRate": 1.0,
+              "total": 5.003025152,
+              "slowest": 0.081421176,
+              "fastest": 0.000375195,
+              "average": 0.0009598114049123882,
+              "requestsPerSec": 66249.31714914553,
+              "totalData": 14583668,
+              "sizePerRequest": 44,
+              "sizePerSec": 2914969.954562403
+            },
+            "latencyPercentiles": {
+              "p10": 0.000697292,
+              "p25": 0.0007804,
+              "p50": 0.000908998,
+              "p75": 0.001088709,
+              "p90": 0.001280418,
+              "p95": 0.001402691,
+              "p99": 0.001644135,
+              "p99.9": 0.001890036,
+              "p99.99": 0.002218903
+            },
+            "statusCodeDistribution": {
+              "200": 331447
+            },
+            "errorDistribution": {}
+          },
+          "round": 1
+        },
+        {
+          "upstream": 0,
+          "redis_keys_added": 0,
+          "oha": {
+            "summary": {
+              "successRate": 1.0,
+              "total": 5.003416969,
+              "slowest": 0.037665513,
+              "fastest": 0.000369645,
+              "average": 0.0009244498867329668,
+              "requestsPerSec": 68993.25044040718,
+              "totalData": 15188888,
+              "sizePerRequest": 44,
+              "sizePerSec": 3035703.019377916
+            },
+            "latencyPercentiles": {
+              "p10": 0.000679116,
+              "p25": 0.000756954,
+              "p50": 0.000870647,
+              "p75": 0.001038104,
+              "p90": 0.001237299,
+              "p95": 0.00137011,
+              "p99": 0.001616377,
+              "p99.9": 0.001950096,
+              "p99.99": 0.037036586
+            },
+            "statusCodeDistribution": {
+              "200": 345202
+            },
+            "errorDistribution": {}
+          },
+          "round": 2
+        },
+        {
+          "upstream": 0,
+          "redis_keys_added": 0,
+          "oha": {
+            "summary": {
+              "successRate": 1.0,
+              "total": 5.003178592,
+              "slowest": 0.070564639,
+              "fastest": 0.000359829,
+              "average": 0.0009664276899717127,
+              "requestsPerSec": 65995.24560805444,
+              "totalData": 14528184,
+              "sizePerRequest": 44,
+              "sizePerSec": 2903790.8067543954
+            },
+            "latencyPercentiles": {
+              "p10": 0.000681606,
+              "p25": 0.00077203,
+              "p50": 0.000917257,
+              "p75": 0.00110751,
+              "p90": 0.001310979,
+              "p95": 0.001438134,
+              "p99": 0.001680652,
+              "p99.9": 0.001980337,
+              "p99.99": 0.036502051
+            },
+            "statusCodeDistribution": {
+              "200": 330186
+            },
+            "errorDistribution": {}
+          },
+          "round": 3
+        }
+      ]
+    },
+    {
+      "protocol": "https1",
+      "workers": 1,
+      "scenario": "forward",
+      "implementation": "javascript",
+      "samples": [
+        {
+          "upstream": 70745,
+          "redis_keys_added": 0,
+          "oha": {
+            "summary": {
+              "successRate": 1.0,
+              "total": 5.004907515,
+              "slowest": 0.105493987,
+              "fastest": 0.000930009,
+              "average": 0.004511110882521694,
+              "requestsPerSec": 14135.126331100646,
+              "totalData": 3537250,
+              "sizePerRequest": 50,
+              "sizePerSec": 706756.3165550323
+            },
+            "latencyPercentiles": {
+              "p10": 0.003619361,
+              "p25": 0.003975108,
+              "p50": 0.004401782,
+              "p75": 0.004836799,
+              "p90": 0.005253648,
+              "p95": 0.005602138,
+              "p99": 0.006522206,
+              "p99.9": 0.046612088,
+              "p99.99": 0.059464454
+            },
+            "statusCodeDistribution": {
+              "200": 70745
+            },
+            "errorDistribution": {}
+          },
+          "round": 1
+        },
+        {
+          "upstream": 75079,
+          "redis_keys_added": 0,
+          "oha": {
+            "summary": {
+              "successRate": 1.0,
+              "total": 5.006129886,
+              "slowest": 0.206046042,
+              "fastest": 0.001935721,
+              "average": 0.004250121093754583,
+              "requestsPerSec": 14997.41351297412,
+              "totalData": 3753950,
+              "sizePerRequest": 50,
+              "sizePerSec": 749870.675648706
+            },
+            "latencyPercentiles": {
+              "p10": 0.003309978,
+              "p25": 0.003624536,
+              "p50": 0.004046839,
+              "p75": 0.004504664,
+              "p90": 0.004979483,
+              "p95": 0.005428542,
+              "p99": 0.007290216,
+              "p99.9": 0.011758962,
+              "p99.99": 0.185182242
+            },
+            "statusCodeDistribution": {
+              "200": 75079
+            },
+            "errorDistribution": {}
+          },
+          "round": 2
+        },
+        {
+          "upstream": 74665,
+          "redis_keys_added": 0,
+          "oha": {
+            "summary": {
+              "successRate": 1.0,
+              "total": 5.006212556,
+              "slowest": 0.075568582,
+              "fastest": 0.000792412,
+              "average": 0.004277915202424174,
+              "requestsPerSec": 14914.468605715349,
+              "totalData": 3733250,
+              "sizePerRequest": 50,
+              "sizePerSec": 745723.4302857674
+            },
+            "latencyPercentiles": {
+              "p10": 0.003447319,
+              "p25": 0.003720174,
+              "p50": 0.004135037,
+              "p75": 0.00459233,
+              "p90": 0.005030139,
+              "p95": 0.00555853,
+              "p99": 0.006415108,
+              "p99.9": 0.04543272,
+              "p99.99": 0.057523394
+            },
+            "statusCodeDistribution": {
+              "200": 74665
+            },
+            "errorDistribution": {}
+          },
+          "round": 3
+        }
+      ]
+    },
+    {
+      "protocol": "https1",
+      "workers": 1,
+      "scenario": "forward",
+      "implementation": "rust",
+      "samples": [
+        {
+          "upstream": 168263,
+          "redis_keys_added": 0,
+          "oha": {
+            "summary": {
+              "successRate": 1.0,
+              "total": 5.003841152,
+              "slowest": 0.130097553,
+              "fastest": 6.872e-05,
+              "average": 0.0018951146526390282,
+              "requestsPerSec": 33626.766895417226,
+              "totalData": 8413150,
+              "sizePerRequest": 50,
+              "sizePerSec": 1681338.3447708616
+            },
+            "latencyPercentiles": {
+              "p10": 0.001694303,
+              "p25": 0.001802544,
+              "p50": 0.001907501,
+              "p75": 0.001994769,
+              "p90": 0.002057708,
+              "p95": 0.002097939,
+              "p99": 0.002193319,
+              "p99.9": 0.00238352,
+              "p99.99": 0.121501106
+            },
+            "statusCodeDistribution": {
+              "200": 168263
+            },
+            "errorDistribution": {}
+          },
+          "round": 1
+        },
+        {
+          "upstream": 164211,
+          "redis_keys_added": 0,
+          "oha": {
+            "summary": {
+              "successRate": 1.0,
+              "total": 5.003524267,
+              "slowest": 0.223307803,
+              "fastest": 6.5488e-05,
+              "average": 0.001938235916430684,
+              "requestsPerSec": 32819.067368780285,
+              "totalData": 8210550,
+              "sizePerRequest": 50,
+              "sizePerSec": 1640953.368439014
+            },
+            "latencyPercentiles": {
+              "p10": 0.001649581,
+              "p25": 0.001792357,
+              "p50": 0.001907215,
+              "p75": 0.001993091,
+              "p90": 0.002056084,
+              "p95": 0.002095624,
+              "p99": 0.002192201,
+              "p99.9": 0.002415432,
+              "p99.99": 0.222781149
+            },
+            "statusCodeDistribution": {
+              "200": 164211
+            },
+            "errorDistribution": {}
+          },
+          "round": 2
+        },
+        {
+          "upstream": 170732,
+          "redis_keys_added": 0,
+          "oha": {
+            "summary": {
+              "successRate": 1.0,
+              "total": 5.00295835,
+              "slowest": 0.128087488,
+              "fastest": 6.0901e-05,
+              "average": 0.0018632678618888047,
+              "requestsPerSec": 34126.208546189475,
+              "totalData": 8536600,
+              "sizePerRequest": 50,
+              "sizePerSec": 1706310.4273094737
+            },
+            "latencyPercentiles": {
+              "p10": 0.001681718,
+              "p25": 0.001800337,
+              "p50": 0.001914202,
+              "p75": 0.00199709,
+              "p90": 0.002057613,
+              "p95": 0.002098338,
+              "p99": 0.002198436,
+              "p99.9": 0.002356533,
+              "p99.99": 0.049969252
+            },
+            "statusCodeDistribution": {
+              "200": 170732
+            },
+            "errorDistribution": {}
+          },
+          "round": 3
+        }
+      ]
+    },
+    {
+      "protocol": "https1",
+      "workers": 1,
+      "scenario": "miss",
+      "implementation": "javascript",
+      "samples": [
+        {
+          "upstream": 45525,
+          "redis_keys_added": 45525,
+          "oha": {
+            "summary": {
+              "successRate": 1.0,
+              "total": 5.006842612,
+              "slowest": 0.167269519,
+              "fastest": 0.00323912,
+              "average": 0.0070121776399340785,
+              "requestsPerSec": 9092.556632575053,
+              "totalData": 3550950,
+              "sizePerRequest": 78,
+              "sizePerSec": 709219.4173408541
+            },
+            "latencyPercentiles": {
+              "p10": 0.005438205,
+              "p25": 0.005970694,
+              "p50": 0.006534132,
+              "p75": 0.007256407,
+              "p90": 0.008226542,
+              "p95": 0.00893343,
+              "p99": 0.014972833,
+              "p99.9": 0.082606617,
+              "p99.99": 0.161431383
+            },
+            "statusCodeDistribution": {
+              "200": 45525
+            },
+            "errorDistribution": {}
+          },
+          "round": 1
+        },
+        {
+          "upstream": 49433,
+          "redis_keys_added": 49433,
+          "oha": {
+            "summary": {
+              "successRate": 1.0,
+              "total": 5.005207579,
+              "slowest": 0.080670712,
+              "fastest": 0.001768482,
+              "average": 0.006448544521635318,
+              "requestsPerSec": 9876.313663273944,
+              "totalData": 3855774,
+              "sizePerRequest": 78,
+              "sizePerSec": 770352.4657353676
+            },
+            "latencyPercentiles": {
+              "p10": 0.005315656,
+              "p25": 0.005724431,
+              "p50": 0.00613483,
+              "p75": 0.006610026,
+              "p90": 0.00753931,
+              "p95": 0.008012438,
+              "p99": 0.010074336,
+              "p99.9": 0.079548576,
+              "p99.99": 0.080628719
+            },
+            "statusCodeDistribution": {
+              "200": 49433
+            },
+            "errorDistribution": {}
+          },
+          "round": 2
+        },
+        {
+          "upstream": 48051,
+          "redis_keys_added": 48051,
+          "oha": {
+            "summary": {
+              "successRate": 1.0,
+              "total": 5.005673551,
+              "slowest": 0.086246864,
+              "fastest": 0.002501671,
+              "average": 0.00663464530950448,
+              "requestsPerSec": 9599.30756778989,
+              "totalData": 3747978,
+              "sizePerRequest": 78,
+              "sizePerSec": 748745.9902876115
+            },
+            "latencyPercentiles": {
+              "p10": 0.005300185,
+              "p25": 0.005800259,
+              "p50": 0.006256472,
+              "p75": 0.006817982,
+              "p90": 0.007728185,
+              "p95": 0.008213327,
+              "p99": 0.011740529,
+              "p99.9": 0.074310002,
+              "p99.99": 0.077877108
+            },
+            "statusCodeDistribution": {
+              "200": 48051
+            },
+            "errorDistribution": {}
+          },
+          "round": 3
+        }
+      ]
+    },
+    {
+      "protocol": "https1",
+      "workers": 1,
+      "scenario": "miss",
+      "implementation": "rust",
+      "samples": [
+        {
+          "upstream": 99848,
+          "redis_keys_added": 99848,
+          "oha": {
+            "summary": {
+              "successRate": 1.0,
+              "total": 5.004607884,
+              "slowest": 0.170343848,
+              "fastest": 0.001205821,
+              "average": 0.0031963010732112686,
+              "requestsPerSec": 19951.21342457606,
+              "totalData": 7788144,
+              "sizePerRequest": 78,
+              "sizePerSec": 1556194.6471169328
+            },
+            "latencyPercentiles": {
+              "p10": 0.002604682,
+              "p25": 0.002854596,
+              "p50": 0.003110413,
+              "p75": 0.003388602,
+              "p90": 0.00366224,
+              "p95": 0.003844216,
+              "p99": 0.004183974,
+              "p99.9": 0.004787048,
+              "p99.99": 0.139507288
+            },
+            "statusCodeDistribution": {
+              "200": 99848
+            },
+            "errorDistribution": {}
+          },
+          "round": 1
+        },
+        {
+          "upstream": 103726,
+          "redis_keys_added": 103726,
+          "oha": {
+            "summary": {
+              "successRate": 1.0,
+              "total": 5.005019892,
+              "slowest": 0.087479297,
+              "fastest": 0.000807918,
+              "average": 0.0030755983945105173,
+              "requestsPerSec": 20724.393156917347,
+              "totalData": 8090628,
+              "sizePerRequest": 78,
+              "sizePerSec": 1616502.6662395531
+            },
+            "latencyPercentiles": {
+              "p10": 0.00252616,
+              "p25": 0.002786921,
+              "p50": 0.003039901,
+              "p75": 0.003319565,
+              "p90": 0.003611068,
+              "p95": 0.003786045,
+              "p99": 0.004172373,
+              "p99.9": 0.004739697,
+              "p99.99": 0.08723935
+            },
+            "statusCodeDistribution": {
+              "200": 103726
+            },
+            "errorDistribution": {}
+          },
+          "round": 2
+        },
+        {
+          "upstream": 103402,
+          "redis_keys_added": 103402,
+          "oha": {
+            "summary": {
+              "successRate": 1.0,
+              "total": 5.004621627,
+              "slowest": 0.109159175,
+              "fastest": 0.000887737,
+              "average": 0.0030827741565733926,
+              "requestsPerSec": 20661.302233548457,
+              "totalData": 8065356,
+              "sizePerRequest": 78,
+              "sizePerSec": 1611581.5742167796
+            },
+            "latencyPercentiles": {
+              "p10": 0.002545157,
+              "p25": 0.002783884,
+              "p50": 0.003020826,
+              "p75": 0.003265009,
+              "p90": 0.003530173,
+              "p95": 0.0037033,
+              "p99": 0.004045793,
+              "p99.9": 0.00470469,
+              "p99.99": 0.109043327
+            },
+            "statusCodeDistribution": {
+              "200": 103402
+            },
+            "errorDistribution": {}
+          },
+          "round": 3
+        }
+      ]
+    },
+    {
+      "protocol": "https1",
+      "workers": 1,
+      "scenario": "warm",
+      "implementation": "javascript",
+      "samples": [
+        {
+          "upstream": 0,
+          "redis_keys_added": 0,
+          "oha": {
+            "summary": {
+              "successRate": 1.0,
+              "total": 5.004716068,
+              "slowest": 0.067632198,
+              "fastest": 0.00070089,
+              "average": 0.0030048246872098725,
+              "requestsPerSec": 21219.78521000085,
+              "totalData": 4672756,
+              "sizePerRequest": 44,
+              "sizePerSec": 933670.5492400374
+            },
+            "latencyPercentiles": {
+              "p10": 0.002311162,
+              "p25": 0.002628664,
+              "p50": 0.002990272,
+              "p75": 0.003208505,
+              "p90": 0.003439253,
+              "p95": 0.003791354,
+              "p99": 0.004548634,
+              "p99.9": 0.022855123,
+              "p99.99": 0.067480561
+            },
+            "statusCodeDistribution": {
+              "200": 106199
+            },
+            "errorDistribution": {}
+          },
+          "round": 1
+        },
+        {
+          "upstream": 0,
+          "redis_keys_added": 0,
+          "oha": {
+            "summary": {
+              "successRate": 1.0,
+              "total": 5.002645691,
+              "slowest": 0.066534979,
+              "fastest": 0.000898217,
+              "average": 0.002889779533443183,
+              "requestsPerSec": 22079.516884179036,
+              "totalData": 4860064,
+              "sizePerRequest": 44,
+              "sizePerSec": 971498.7429038776
+            },
+            "latencyPercentiles": {
+              "p10": 0.002325328,
+              "p25": 0.002592572,
+              "p50": 0.002861646,
+              "p75": 0.003010157,
+              "p90": 0.003244779,
+              "p95": 0.003726909,
+              "p99": 0.004654026,
+              "p99.9": 0.019395449,
+              "p99.99": 0.052674513
+            },
+            "statusCodeDistribution": {
+              "200": 110456
+            },
+            "errorDistribution": {}
+          },
+          "round": 2
+        },
+        {
+          "upstream": 0,
+          "redis_keys_added": 0,
+          "oha": {
+            "summary": {
+              "successRate": 1.0,
+              "total": 5.004712872,
+              "slowest": 0.15842593,
+              "fastest": 0.001142657,
+              "average": 0.0029666548406233613,
+              "requestsPerSec": 21488.545447168264,
+              "totalData": 4731936,
+              "sizePerRequest": 44,
+              "sizePerSec": 945495.9996754036
+            },
+            "latencyPercentiles": {
+              "p10": 0.002206314,
+              "p25": 0.002591811,
+              "p50": 0.002887857,
+              "p75": 0.003064156,
+              "p90": 0.003333037,
+              "p95": 0.003868419,
+              "p99": 0.004827378,
+              "p99.9": 0.033586535,
+              "p99.99": 0.128407762
+            },
+            "statusCodeDistribution": {
+              "200": 107544
+            },
+            "errorDistribution": {}
+          },
+          "round": 3
+        }
+      ]
+    },
+    {
+      "protocol": "https1",
+      "workers": 1,
+      "scenario": "warm",
+      "implementation": "rust",
+      "samples": [
+        {
+          "upstream": 0,
+          "redis_keys_added": 0,
+          "oha": {
+            "summary": {
+              "successRate": 1.0,
+              "total": 5.003809633,
+              "slowest": 0.147748879,
+              "fastest": 0.000379694,
+              "average": 0.001299291843581267,
+              "requestsPerSec": 48886.552035621775,
+              "totalData": 10763236,
+              "sizePerRequest": 44,
+              "sizePerSec": 2151008.289567358
+            },
+            "latencyPercentiles": {
+              "p10": 0.001029361,
+              "p25": 0.001156787,
+              "p50": 0.001270733,
+              "p75": 0.001388357,
+              "p90": 0.001556565,
+              "p95": 0.001675506,
+              "p99": 0.001898885,
+              "p99.9": 0.002137058,
+              "p99.99": 0.147474365
+            },
+            "statusCodeDistribution": {
+              "200": 244619
+            },
+            "errorDistribution": {}
+          },
+          "round": 1
+        },
+        {
+          "upstream": 0,
+          "redis_keys_added": 0,
+          "oha": {
+            "summary": {
+              "successRate": 1.0,
+              "total": 5.003561148,
+              "slowest": 0.076646083,
+              "fastest": 0.00037395,
+              "average": 0.0012790754400493261,
+              "requestsPerSec": 49898.860554506806,
+              "totalData": 10985568,
+              "sizePerRequest": 44,
+              "sizePerSec": 2195549.8643982993
+            },
+            "latencyPercentiles": {
+              "p10": 0.001019318,
+              "p25": 0.001141753,
+              "p50": 0.001254827,
+              "p75": 0.001379171,
+              "p90": 0.001539859,
+              "p95": 0.001667169,
+              "p99": 0.001917429,
+              "p99.9": 0.002224627,
+              "p99.99": 0.076404202
+            },
+            "statusCodeDistribution": {
+              "200": 249672
+            },
+            "errorDistribution": {}
+          },
+          "round": 2
+        },
+        {
+          "upstream": 0,
+          "redis_keys_added": 0,
+          "oha": {
+            "summary": {
+              "successRate": 1.0,
+              "total": 5.003229897,
+              "slowest": 0.130147882,
+              "fastest": 0.000399224,
+              "average": 0.0013462192602620195,
+              "requestsPerSec": 47430.76070565782,
+              "totalData": 10441508,
+              "sizePerRequest": 44,
+              "sizePerSec": 2086953.471048944
+            },
+            "latencyPercentiles": {
+              "p10": 0.001062149,
+              "p25": 0.001196396,
+              "p50": 0.001320208,
+              "p75": 0.001454244,
+              "p90": 0.001641754,
+              "p95": 0.001758732,
+              "p99": 0.001982599,
+              "p99.9": 0.002231966,
+              "p99.99": 0.080507588
+            },
+            "statusCodeDistribution": {
+              "200": 237307
+            },
+            "errorDistribution": {}
+          },
+          "round": 3
+        }
+      ]
+    },
+    {
+      "protocol": "https1",
+      "workers": 4,
+      "scenario": "forward",
+      "implementation": "javascript",
+      "samples": [
+        {
+          "upstream": 189368,
+          "redis_keys_added": 0,
+          "oha": {
+            "summary": {
+              "successRate": 1.0,
+              "total": 5.003706679,
+              "slowest": 0.094017436,
+              "fastest": 0.00038801,
+              "average": 0.0016806911601960565,
+              "requestsPerSec": 37845.543743552436,
+              "totalData": 9468400,
+              "sizePerRequest": 50,
+              "sizePerSec": 1892277.1871776218
+            },
+            "latencyPercentiles": {
+              "p10": 0.001105152,
+              "p25": 0.001280048,
+              "p50": 0.00160852,
+              "p75": 0.001964872,
+              "p90": 0.002218559,
+              "p95": 0.002372042,
+              "p99": 0.003091981,
+              "p99.9": 0.006132282,
+              "p99.99": 0.091867708
+            },
+            "statusCodeDistribution": {
+              "200": 189368
+            },
+            "errorDistribution": {}
+          },
+          "round": 1
+        },
+        {
+          "upstream": 176518,
+          "redis_keys_added": 0,
+          "oha": {
+            "summary": {
+              "successRate": 1.0,
+              "total": 5.003843438,
+              "slowest": 0.12357171,
+              "fastest": 0.000280607,
+              "average": 0.0018014908759050147,
+              "requestsPerSec": 35276.483404635255,
+              "totalData": 8825900,
+              "sizePerRequest": 50,
+              "sizePerSec": 1763824.1702317626
+            },
+            "latencyPercentiles": {
+              "p10": 0.001168653,
+              "p25": 0.001345106,
+              "p50": 0.001644542,
+              "p75": 0.001980168,
+              "p90": 0.002343071,
+              "p95": 0.002669281,
+              "p99": 0.005711077,
+              "p99.9": 0.01088663,
+              "p99.99": 0.116808207
+            },
+            "statusCodeDistribution": {
+              "200": 176518
+            },
+            "errorDistribution": {}
+          },
+          "round": 2
+        },
+        {
+          "upstream": 180780,
+          "redis_keys_added": 0,
+          "oha": {
+            "summary": {
+              "successRate": 1.0,
+              "total": 5.004084485,
+              "slowest": 0.04861383,
+              "fastest": 0.00016081,
+              "average": 0.001765516221307656,
+              "requestsPerSec": 36126.48838002182,
+              "totalData": 9039000,
+              "sizePerRequest": 50,
+              "sizePerSec": 1806324.4190010913
+            },
+            "latencyPercentiles": {
+              "p10": 0.001182647,
+              "p25": 0.001375909,
+              "p50": 0.00171847,
+              "p75": 0.002113309,
+              "p90": 0.002351129,
+              "p95": 0.002484201,
+              "p99": 0.003325434,
+              "p99.9": 0.004218856,
+              "p99.99": 0.044616584
+            },
+            "statusCodeDistribution": {
+              "200": 180780
+            },
+            "errorDistribution": {}
+          },
+          "round": 3
+        }
+      ]
+    },
+    {
+      "protocol": "https1",
+      "workers": 4,
+      "scenario": "forward",
+      "implementation": "rust",
+      "samples": [
+        {
+          "upstream": 331484,
+          "redis_keys_added": 0,
+          "oha": {
+            "summary": {
+              "successRate": 1.0,
+              "total": 5.003022317,
+              "slowest": 0.096014579,
+              "fastest": 9.2456e-05,
+              "average": 0.0009624492846291239,
+              "requestsPerSec": 66256.75021948938,
+              "totalData": 16574200,
+              "sizePerRequest": 50,
+              "sizePerSec": 3312837.5109744687
+            },
+            "latencyPercentiles": {
+              "p10": 0.000673479,
+              "p25": 0.000810188,
+              "p50": 0.000959532,
+              "p75": 0.001109126,
+              "p90": 0.001242758,
+              "p95": 0.001323579,
+              "p99": 0.001479534,
+              "p99.9": 0.00165969,
+              "p99.99": 0.006389585
+            },
+            "statusCodeDistribution": {
+              "200": 331484
+            },
+            "errorDistribution": {}
+          },
+          "round": 1
+        },
+        {
+          "upstream": 333977,
+          "redis_keys_added": 0,
+          "oha": {
+            "summary": {
+              "successRate": 1.0,
+              "total": 5.002758868,
+              "slowest": 0.161623857,
+              "fastest": 9.5026e-05,
+              "average": 0.0009561792770340811,
+              "requestsPerSec": 66758.56438659757,
+              "totalData": 16698850,
+              "sizePerRequest": 50,
+              "sizePerSec": 3337928.2193298787
+            },
+            "latencyPercentiles": {
+              "p10": 0.000657014,
+              "p25": 0.000787664,
+              "p50": 0.000932952,
+              "p75": 0.001076462,
+              "p90": 0.001206731,
+              "p95": 0.001285492,
+              "p99": 0.001435791,
+              "p99.9": 0.001609602,
+              "p99.99": 0.104965979
+            },
+            "statusCodeDistribution": {
+              "200": 333977
+            },
+            "errorDistribution": {}
+          },
+          "round": 2
+        },
+        {
+          "upstream": 329795,
+          "redis_keys_added": 0,
+          "oha": {
+            "summary": {
+              "successRate": 1.0,
+              "total": 5.002616643,
+              "slowest": 0.124379967,
+              "fastest": 9.4558e-05,
+              "average": 0.000964689516099389,
+              "requestsPerSec": 65924.49982380151,
+              "totalData": 16489750,
+              "sizePerRequest": 50,
+              "sizePerSec": 3296224.991190076
+            },
+            "latencyPercentiles": {
+              "p10": 0.00066621,
+              "p25": 0.000808134,
+              "p50": 0.000957875,
+              "p75": 0.001106677,
+              "p90": 0.001240435,
+              "p95": 0.001319926,
+              "p99": 0.001475962,
+              "p99.9": 0.001675866,
+              "p99.99": 0.02954139
+            },
+            "statusCodeDistribution": {
+              "200": 329795
+            },
+            "errorDistribution": {}
+          },
+          "round": 3
+        }
+      ]
+    },
+    {
+      "protocol": "https1",
+      "workers": 4,
+      "scenario": "miss",
+      "implementation": "javascript",
+      "samples": [
+        {
+          "upstream": 89418,
+          "redis_keys_added": 89418,
+          "oha": {
+            "summary": {
+              "successRate": 1.0,
+              "total": 5.007187798,
+              "slowest": 0.09276837,
+              "fastest": 0.001678812,
+              "average": 0.003559881773748022,
+              "requestsPerSec": 17857.92816393183,
+              "totalData": 6974604,
+              "sizePerRequest": 78,
+              "sizePerSec": 1392918.3967866825
+            },
+            "latencyPercentiles": {
+              "p10": 0.002573575,
+              "p25": 0.002867436,
+              "p50": 0.003316504,
+              "p75": 0.003862962,
+              "p90": 0.004597508,
+              "p95": 0.005398601,
+              "p99": 0.008063088,
+              "p99.9": 0.014492729,
+              "p99.99": 0.09096635
+            },
+            "statusCodeDistribution": {
+              "200": 89418
+            },
+            "errorDistribution": {}
+          },
+          "round": 1
+        },
+        {
+          "upstream": 96604,
+          "redis_keys_added": 96604,
+          "oha": {
+            "summary": {
+              "successRate": 1.0,
+              "total": 5.004615283,
+              "slowest": 0.072558669,
+              "fastest": 0.001193357,
+              "average": 0.00329788397227857,
+              "requestsPerSec": 19302.982254829996,
+              "totalData": 7535112,
+              "sizePerRequest": 78,
+              "sizePerSec": 1505632.6158767398
+            },
+            "latencyPercentiles": {
+              "p10": 0.00249204,
+              "p25": 0.002736666,
+              "p50": 0.003117283,
+              "p75": 0.003557089,
+              "p90": 0.003991859,
+              "p95": 0.00460649,
+              "p99": 0.006135453,
+              "p99.9": 0.019205614,
+              "p99.99": 0.071231951
+            },
+            "statusCodeDistribution": {
+              "200": 96604
+            },
+            "errorDistribution": {}
+          },
+          "round": 2
+        },
+        {
+          "upstream": 92304,
+          "redis_keys_added": 92304,
+          "oha": {
+            "summary": {
+              "successRate": 1.0,
+              "total": 5.004813735,
+              "slowest": 0.0918845,
+              "fastest": 0.001627046,
+              "average": 0.0034499873582726722,
+              "requestsPerSec": 18443.044014703977,
+              "totalData": 7199712,
+              "sizePerRequest": 78,
+              "sizePerSec": 1438557.43314691
+            },
+            "latencyPercentiles": {
+              "p10": 0.002530876,
+              "p25": 0.002814722,
+              "p50": 0.003216625,
+              "p75": 0.003714601,
+              "p90": 0.00432574,
+              "p95": 0.005089327,
+              "p99": 0.006626319,
+              "p99.9": 0.027497475,
+              "p99.99": 0.088973658
+            },
+            "statusCodeDistribution": {
+              "200": 92304
+            },
+            "errorDistribution": {}
+          },
+          "round": 3
+        }
+      ]
+    },
+    {
+      "protocol": "https1",
+      "workers": 4,
+      "scenario": "miss",
+      "implementation": "rust",
+      "samples": [
+        {
+          "upstream": 164411,
+          "redis_keys_added": 164411,
+          "oha": {
+            "summary": {
+              "successRate": 1.0,
+              "total": 5.003652237,
+              "slowest": 0.152443566,
+              "fastest": 0.001028731,
+              "average": 0.0019345541434879839,
+              "requestsPerSec": 32858.198814107556,
+              "totalData": 12824058,
+              "sizePerRequest": 78,
+              "sizePerSec": 2562939.507500389
+            },
+            "latencyPercentiles": {
+              "p10": 0.001596216,
+              "p25": 0.001715051,
+              "p50": 0.001858967,
+              "p75": 0.002028832,
+              "p90": 0.002242786,
+              "p95": 0.002425424,
+              "p99": 0.002935715,
+              "p99.9": 0.003569361,
+              "p99.99": 0.105747318
+            },
+            "statusCodeDistribution": {
+              "200": 164411
+            },
+            "errorDistribution": {}
+          },
+          "round": 1
+        },
+        {
+          "upstream": 160608,
+          "redis_keys_added": 160608,
+          "oha": {
+            "summary": {
+              "successRate": 1.0,
+              "total": 5.003807443,
+              "slowest": 0.055230663,
+              "fastest": 0.000810314,
+              "average": 0.0019833683616507394,
+              "requestsPerSec": 32097.158379801385,
+              "totalData": 12527424,
+              "sizePerRequest": 78,
+              "sizePerSec": 2503578.353624508
+            },
+            "latencyPercentiles": {
+              "p10": 0.001610609,
+              "p25": 0.0017395,
+              "p50": 0.001904746,
+              "p75": 0.00213014,
+              "p90": 0.002442493,
+              "p95": 0.002675979,
+              "p99": 0.003136849,
+              "p99.9": 0.003817448,
+              "p99.99": 0.054416015
+            },
+            "statusCodeDistribution": {
+              "200": 160608
+            },
+            "errorDistribution": {}
+          },
+          "round": 2
+        },
+        {
+          "upstream": 163047,
+          "redis_keys_added": 163047,
+          "oha": {
+            "summary": {
+              "successRate": 1.0,
+              "total": 5.003932397,
+              "slowest": 0.085625699,
+              "fastest": 0.000837091,
+              "average": 0.0019552804412837845,
+              "requestsPerSec": 32583.773533341762,
+              "totalData": 12717666,
+              "sizePerRequest": 78,
+              "sizePerSec": 2541534.3356006574
+            },
+            "latencyPercentiles": {
+              "p10": 0.00160591,
+              "p25": 0.001732961,
+              "p50": 0.001892947,
+              "p75": 0.00209284,
+              "p90": 0.002357475,
+              "p95": 0.002575698,
+              "p99": 0.003076086,
+              "p99.9": 0.003729596,
+              "p99.99": 0.042773991
+            },
+            "statusCodeDistribution": {
+              "200": 163047
+            },
+            "errorDistribution": {}
+          },
+          "round": 3
+        }
+      ]
+    },
+    {
+      "protocol": "https1",
+      "workers": 4,
+      "scenario": "warm",
+      "implementation": "javascript",
+      "samples": [
+        {
+          "upstream": 0,
+          "redis_keys_added": 0,
+          "oha": {
+            "summary": {
+              "successRate": 1.0,
+              "total": 5.003307582,
+              "slowest": 0.050647427,
+              "fastest": 0.000431114,
+              "average": 0.0012132926846270178,
+              "requestsPerSec": 52532.84865907331,
+              "totalData": 11564872,
+              "sizePerRequest": 44,
+              "sizePerSec": 2311445.3409992256
+            },
+            "latencyPercentiles": {
+              "p10": 0.000876636,
+              "p25": 0.001000354,
+              "p50": 0.00116995,
+              "p75": 0.001338031,
+              "p90": 0.001515877,
+              "p95": 0.001668224,
+              "p99": 0.002672011,
+              "p99.9": 0.004470401,
+              "p99.99": 0.038542547
+            },
+            "statusCodeDistribution": {
+              "200": 262838
+            },
+            "errorDistribution": {}
+          },
+          "round": 1
+        },
+        {
+          "upstream": 0,
+          "redis_keys_added": 0,
+          "oha": {
+            "summary": {
+              "successRate": 1.0,
+              "total": 5.00275467,
+              "slowest": 0.064305195,
+              "fastest": 0.000398627,
+              "average": 0.0012474224084719906,
+              "requestsPerSec": 51072.06266422815,
+              "totalData": 11242044,
+              "sizePerRequest": 44,
+              "sizePerSec": 2247170.7572260387
+            },
+            "latencyPercentiles": {
+              "p10": 0.000867769,
+              "p25": 0.000984043,
+              "p50": 0.001171368,
+              "p75": 0.001390714,
+              "p90": 0.001641448,
+              "p95": 0.001847955,
+              "p99": 0.0027758,
+              "p99.9": 0.004669019,
+              "p99.99": 0.061862254
+            },
+            "statusCodeDistribution": {
+              "200": 255501
+            },
+            "errorDistribution": {}
+          },
+          "round": 2
+        },
+        {
+          "upstream": 0,
+          "redis_keys_added": 0,
+          "oha": {
+            "summary": {
+              "successRate": 1.0,
+              "total": 5.003121726,
+              "slowest": 0.052172357,
+              "fastest": 0.000379461,
+              "average": 0.001225678451495119,
+              "requestsPerSec": 52063.29453196278,
+              "totalData": 11461076,
+              "sizePerRequest": 44,
+              "sizePerSec": 2290784.9594063624
+            },
+            "latencyPercentiles": {
+              "p10": 0.000824544,
+              "p25": 0.000960873,
+              "p50": 0.001134056,
+              "p75": 0.001355365,
+              "p90": 0.001607826,
+              "p95": 0.001888923,
+              "p99": 0.003000154,
+              "p99.9": 0.006754905,
+              "p99.99": 0.039403488
+            },
+            "statusCodeDistribution": {
+              "200": 260479
+            },
+            "errorDistribution": {}
+          },
+          "round": 3
+        }
+      ]
+    },
+    {
+      "protocol": "https1",
+      "workers": 4,
+      "scenario": "warm",
+      "implementation": "rust",
+      "samples": [
+        {
+          "upstream": 0,
+          "redis_keys_added": 0,
+          "oha": {
+            "summary": {
+              "successRate": 1.0,
+              "total": 5.003023263,
+              "slowest": 0.14769125,
+              "fastest": 0.000389188,
+              "average": 0.0010165588953628324,
+              "requestsPerSec": 62513.60098862686,
+              "totalData": 13761308,
+              "sizePerRequest": 44,
+              "sizePerSec": 2750598.443499582
+            },
+            "latencyPercentiles": {
+              "p10": 0.000735009,
+              "p25": 0.000826112,
+              "p50": 0.000958357,
+              "p75": 0.001145826,
+              "p90": 0.001355515,
+              "p95": 0.001492423,
+              "p99": 0.001758869,
+              "p99.9": 0.002079948,
+              "p99.99": 0.006235608
+            },
+            "statusCodeDistribution": {
+              "200": 312757
+            },
+            "errorDistribution": {}
+          },
+          "round": 1
+        },
+        {
+          "upstream": 0,
+          "redis_keys_added": 0,
+          "oha": {
+            "summary": {
+              "successRate": 1.0,
+              "total": 5.003128328,
+              "slowest": 0.051900577,
+              "fastest": 0.000376531,
+              "average": 0.0009612736079123549,
+              "requestsPerSec": 66300.31817165094,
+              "totalData": 14595196,
+              "sizePerRequest": 44,
+              "sizePerSec": 2917213.9995526415
+            },
+            "latencyPercentiles": {
+              "p10": 0.000701399,
+              "p25": 0.000786443,
+              "p50": 0.000911769,
+              "p75": 0.001086573,
+              "p90": 0.001281639,
+              "p95": 0.001408354,
+              "p99": 0.001660344,
+              "p99.9": 0.001950213,
+              "p99.99": 0.006323517
+            },
+            "statusCodeDistribution": {
+              "200": 331709
+            },
+            "errorDistribution": {}
+          },
+          "round": 2
+        },
+        {
+          "upstream": 0,
+          "redis_keys_added": 0,
+          "oha": {
+            "summary": {
+              "successRate": 1.0,
+              "total": 5.002816327,
+              "slowest": 0.129881205,
+              "fastest": 0.000368463,
+              "average": 0.0009018252587966545,
+              "requestsPerSec": 70748.54978980323,
+              "totalData": 15573448,
+              "sizePerRequest": 44,
+              "sizePerSec": 3112936.190751342
+            },
+            "latencyPercentiles": {
+              "p10": 0.000675589,
+              "p25": 0.000747188,
+              "p50": 0.000849651,
+              "p75": 0.00100277,
+              "p90": 0.00118564,
+              "p95": 0.001311581,
+              "p99": 0.001568015,
+              "p99.9": 0.001904971,
+              "p99.99": 0.034506782
+            },
+            "statusCodeDistribution": {
+              "200": 353942
+            },
+            "errorDistribution": {}
+          },
+          "round": 3
+        }
+      ]
+    },
+    {
+      "protocol": "https2",
+      "workers": 1,
+      "scenario": "forward",
+      "implementation": "javascript",
+      "samples": [
+        {
+          "upstream": 50695,
+          "redis_keys_added": 0,
+          "oha": {
+            "summary": {
+              "successRate": 1.0,
+              "total": 5.006413438,
+              "slowest": 0.053310928,
+              "fastest": 0.001070462,
+              "average": 0.006216441543288269,
+              "requestsPerSec": 10126.01149062352,
+              "totalData": 2534750,
+              "sizePerRequest": 50,
+              "sizePerSec": 506300.57453117595
+            },
+            "latencyPercentiles": {
+              "p10": 0.005616387,
+              "p25": 0.005763196,
+              "p50": 0.006174061,
+              "p75": 0.006350783,
+              "p90": 0.007104534,
+              "p95": 0.007613647,
+              "p99": 0.008088135,
+              "p99.9": 0.049183345,
+              "p99.99": 0.053217538
+            },
+            "statusCodeDistribution": {
+              "200": 50695
+            },
+            "errorDistribution": {}
+          },
+          "round": 1
+        },
+        {
+          "upstream": 46997,
+          "redis_keys_added": 0,
+          "oha": {
+            "summary": {
+              "successRate": 1.0,
+              "total": 5.005390591,
+              "slowest": 0.075600928,
+              "fastest": 0.004540025,
+              "average": 0.0066363177809221656,
+              "requestsPerSec": 9389.27724931267,
+              "totalData": 2349850,
+              "sizePerRequest": 50,
+              "sizePerSec": 469463.8624656335
+            },
+            "latencyPercentiles": {
+              "p10": 0.005474012,
+              "p25": 0.005925114,
+              "p50": 0.006280405,
+              "p75": 0.006969272,
+              "p90": 0.007586839,
+              "p95": 0.00826309,
+              "p99": 0.012845673,
+              "p99.9": 0.033010033,
+              "p99.99": 0.075586196
+            },
+            "statusCodeDistribution": {
+              "200": 46997
+            },
+            "errorDistribution": {}
+          },
+          "round": 2
+        },
+        {
+          "upstream": 49145,
+          "redis_keys_added": 0,
+          "oha": {
+            "summary": {
+              "successRate": 1.0,
+              "total": 5.0069965,
+              "slowest": 0.052019157,
+              "fastest": 0.001180704,
+              "average": 0.006458475381035703,
+              "requestsPerSec": 9815.265498987268,
+              "totalData": 2457250,
+              "sizePerRequest": 50,
+              "sizePerSec": 490763.2749493634
+            },
+            "latencyPercentiles": {
+              "p10": 0.005502635,
+              "p25": 0.006080035,
+              "p50": 0.00641311,
+              "p75": 0.006611424,
+              "p90": 0.007432354,
+              "p95": 0.007861734,
+              "p99": 0.008319225,
+              "p99.9": 0.048970526,
+              "p99.99": 0.051885959
+            },
+            "statusCodeDistribution": {
+              "200": 49145
+            },
+            "errorDistribution": {}
+          },
+          "round": 3
+        }
+      ]
+    },
+    {
+      "protocol": "https2",
+      "workers": 1,
+      "scenario": "forward",
+      "implementation": "rust",
+      "samples": [
+        {
+          "upstream": 145794,
+          "redis_keys_added": 0,
+          "oha": {
+            "summary": {
+              "successRate": 1.0,
+              "total": 5.004366764,
+              "slowest": 0.06139847,
+              "fastest": 8.896e-05,
+              "average": 0.002178770393404384,
+              "requestsPerSec": 29133.35630170051,
+              "totalData": 7289700,
+              "sizePerRequest": 50,
+              "sizePerSec": 1456667.8150850255
+            },
+            "latencyPercentiles": {
+              "p10": 0.001788391,
+              "p25": 0.001937375,
+              "p50": 0.002087221,
+              "p75": 0.002324434,
+              "p90": 0.002786448,
+              "p95": 0.002973048,
+              "p99": 0.003219471,
+              "p99.9": 0.003783885,
+              "p99.99": 0.059042535
+            },
+            "statusCodeDistribution": {
+              "200": 145794
+            },
+            "errorDistribution": {}
+          },
+          "round": 1
+        },
+        {
+          "upstream": 145896,
+          "redis_keys_added": 0,
+          "oha": {
+            "summary": {
+              "successRate": 1.0,
+              "total": 5.004423683,
+              "slowest": 0.053132041,
+              "fastest": 0.000124839,
+              "average": 0.0021782759970868856,
+              "requestsPerSec": 29153.40691388859,
+              "totalData": 7294800,
+              "sizePerRequest": 50,
+              "sizePerSec": 1457670.3456944295
+            },
+            "latencyPercentiles": {
+              "p10": 0.00179037,
+              "p25": 0.001937889,
+              "p50": 0.002090904,
+              "p75": 0.002316763,
+              "p90": 0.002764772,
+              "p95": 0.002950583,
+              "p99": 0.003197827,
+              "p99.9": 0.003488026,
+              "p99.99": 0.048055288
+            },
+            "statusCodeDistribution": {
+              "200": 145896
+            },
+            "errorDistribution": {}
+          },
+          "round": 2
+        },
+        {
+          "upstream": 148625,
+          "redis_keys_added": 0,
+          "oha": {
+            "summary": {
+              "successRate": 1.0,
+              "total": 5.004341093,
+              "slowest": 0.059459045,
+              "fastest": 0.000111214,
+              "average": 0.002141670867909127,
+              "requestsPerSec": 29699.214589488016,
+              "totalData": 7431250,
+              "sizePerRequest": 50,
+              "sizePerSec": 1484960.7294744009
+            },
+            "latencyPercentiles": {
+              "p10": 0.001759199,
+              "p25": 0.00192055,
+              "p50": 0.002078748,
+              "p75": 0.002303762,
+              "p90": 0.002750231,
+              "p95": 0.002938692,
+              "p99": 0.003192644,
+              "p99.9": 0.003504627,
+              "p99.99": 0.057639869
+            },
+            "statusCodeDistribution": {
+              "200": 148625
+            },
+            "errorDistribution": {}
+          },
+          "round": 3
+        }
+      ]
+    },
+    {
+      "protocol": "https2",
+      "workers": 1,
+      "scenario": "miss",
+      "implementation": "javascript",
+      "samples": [
+        {
+          "upstream": 34090,
+          "redis_keys_added": 34090,
+          "oha": {
+            "summary": {
+              "successRate": 1.0,
+              "total": 5.009218986,
+              "slowest": 0.123361291,
+              "fastest": 0.00439587,
+              "average": 0.009153625665591041,
+              "requestsPerSec": 6805.452126424565,
+              "totalData": 2659020,
+              "sizePerRequest": 78,
+              "sizePerSec": 530825.2658611161
+            },
+            "latencyPercentiles": {
+              "p10": 0.007444058,
+              "p25": 0.007865638,
+              "p50": 0.008429956,
+              "p75": 0.009405669,
+              "p90": 0.010482415,
+              "p95": 0.011692497,
+              "p99": 0.024833402,
+              "p99.9": 0.080676055,
+              "p99.99": 0.12277194
+            },
+            "statusCodeDistribution": {
+              "200": 34090
+            },
+            "errorDistribution": {}
+          },
+          "round": 1
+        },
+        {
+          "upstream": 36868,
+          "redis_keys_added": 36868,
+          "oha": {
+            "summary": {
+              "successRate": 1.0,
+              "total": 5.041759906,
+              "slowest": 0.111746914,
+              "fastest": 0.004510977,
+              "average": 0.008576293956493397,
+              "requestsPerSec": 7312.525920983433,
+              "totalData": 2875704,
+              "sizePerRequest": 78,
+              "sizePerSec": 570377.0218367078
+            },
+            "latencyPercentiles": {
+              "p10": 0.007067054,
+              "p25": 0.00750577,
+              "p50": 0.008010231,
+              "p75": 0.00876963,
+              "p90": 0.009794424,
+              "p95": 0.010414309,
+              "p99": 0.012564421,
+              "p99.9": 0.109406607,
+              "p99.99": 0.111743419
+            },
+            "statusCodeDistribution": {
+              "200": 36868
+            },
+            "errorDistribution": {}
+          },
+          "round": 2
+        },
+        {
+          "upstream": 36268,
+          "redis_keys_added": 36268,
+          "oha": {
+            "summary": {
+              "successRate": 1.0,
+              "total": 5.008725201,
+              "slowest": 0.094630825,
+              "fastest": 0.004433486,
+              "average": 0.008752325644204171,
+              "requestsPerSec": 7240.964226338278,
+              "totalData": 2828904,
+              "sizePerRequest": 78,
+              "sizePerSec": 564795.2096543857
+            },
+            "latencyPercentiles": {
+              "p10": 0.007209738,
+              "p25": 0.007686251,
+              "p50": 0.008192152,
+              "p75": 0.009038153,
+              "p90": 0.010009876,
+              "p95": 0.010743553,
+              "p99": 0.016036656,
+              "p99.9": 0.09451194,
+              "p99.99": 0.094616294
+            },
+            "statusCodeDistribution": {
+              "200": 36268
+            },
+            "errorDistribution": {}
+          },
+          "round": 3
+        }
+      ]
+    },
+    {
+      "protocol": "https2",
+      "workers": 1,
+      "scenario": "miss",
+      "implementation": "rust",
+      "samples": [
+        {
+          "upstream": 90471,
+          "redis_keys_added": 90471,
+          "oha": {
+            "summary": {
+              "successRate": 1.0,
+              "total": 5.004393462,
+              "slowest": 0.086066198,
+              "fastest": 0.001015591,
+              "average": 0.0035047139395386136,
+              "requestsPerSec": 18078.31472224875,
+              "totalData": 7056738,
+              "sizePerRequest": 78,
+              "sizePerSec": 1410108.5483354025
+            },
+            "latencyPercentiles": {
+              "p10": 0.002887328,
+              "p25": 0.003183037,
+              "p50": 0.003452772,
+              "p75": 0.003729827,
+              "p90": 0.004015756,
+              "p95": 0.004206171,
+              "p99": 0.004566129,
+              "p99.9": 0.009376772,
+              "p99.99": 0.085334584
+            },
+            "statusCodeDistribution": {
+              "200": 90471
+            },
+            "errorDistribution": {}
+          },
+          "round": 1
+        },
+        {
+          "upstream": 84670,
+          "redis_keys_added": 84670,
+          "oha": {
+            "summary": {
+              "successRate": 1.0,
+              "total": 5.004694201,
+              "slowest": 0.049909418,
+              "fastest": 0.000781918,
+              "average": 0.0037586743258651283,
+              "requestsPerSec": 16918.11659203511,
+              "totalData": 6604260,
+              "sizePerRequest": 78,
+              "sizePerSec": 1319613.0941787385
+            },
+            "latencyPercentiles": {
+              "p10": 0.003110358,
+              "p25": 0.003434629,
+              "p50": 0.00374488,
+              "p75": 0.004061199,
+              "p90": 0.004372621,
+              "p95": 0.004581547,
+              "p99": 0.004966805,
+              "p99.9": 0.007071774,
+              "p99.99": 0.048903994
+            },
+            "statusCodeDistribution": {
+              "200": 84670
+            },
+            "errorDistribution": {}
+          },
+          "round": 2
+        },
+        {
+          "upstream": 89174,
+          "redis_keys_added": 89174,
+          "oha": {
+            "summary": {
+              "successRate": 1.0,
+              "total": 5.005179301,
+              "slowest": 0.080824771,
+              "fastest": 0.001235071,
+              "average": 0.003552440109594711,
+              "requestsPerSec": 17816.34475755617,
+              "totalData": 6955572,
+              "sizePerRequest": 78,
+              "sizePerSec": 1389674.8910893812
+            },
+            "latencyPercentiles": {
+              "p10": 0.002937074,
+              "p25": 0.003211262,
+              "p50": 0.003493907,
+              "p75": 0.003784401,
+              "p90": 0.00407437,
+              "p95": 0.004259667,
+              "p99": 0.004624659,
+              "p99.9": 0.005322426,
+              "p99.99": 0.080080737
+            },
+            "statusCodeDistribution": {
+              "200": 89174
+            },
+            "errorDistribution": {}
+          },
+          "round": 3
+        }
+      ]
+    },
+    {
+      "protocol": "https2",
+      "workers": 1,
+      "scenario": "warm",
+      "implementation": "javascript",
+      "samples": [
+        {
+          "upstream": 0,
+          "redis_keys_added": 0,
+          "oha": {
+            "summary": {
+              "successRate": 1.0,
+              "total": 5.007332341,
+              "slowest": 0.040771706,
+              "fastest": 0.002318208,
+              "average": 0.00477321512464479,
+              "requestsPerSec": 13280.724240228736,
+              "totalData": 2926044,
+              "sizePerRequest": 44,
+              "sizePerSec": 584351.8665700644
+            },
+            "latencyPercentiles": {
+              "p10": 0.004336812,
+              "p25": 0.004417178,
+              "p50": 0.004495324,
+              "p75": 0.004615765,
+              "p90": 0.005803656,
+              "p95": 0.006095561,
+              "p99": 0.006948866,
+              "p99.9": 0.036635479,
+              "p99.99": 0.040695902
+            },
+            "statusCodeDistribution": {
+              "200": 66501
+            },
+            "errorDistribution": {}
+          },
+          "round": 1
+        },
+        {
+          "upstream": 0,
+          "redis_keys_added": 0,
+          "oha": {
+            "summary": {
+              "successRate": 1.0,
+              "total": 5.005983619,
+              "slowest": 0.038833742,
+              "fastest": 0.001284317,
+              "average": 0.004522089033402496,
+              "requestsPerSec": 13970.281431717964,
+              "totalData": 3077140,
+              "sizePerRequest": 44,
+              "sizePerSec": 614692.3829955905
+            },
+            "latencyPercentiles": {
+              "p10": 0.003911087,
+              "p25": 0.00409706,
+              "p50": 0.004302386,
+              "p75": 0.004602815,
+              "p90": 0.00538364,
+              "p95": 0.005796644,
+              "p99": 0.006612672,
+              "p99.9": 0.034348945,
+              "p99.99": 0.038753588
+            },
+            "statusCodeDistribution": {
+              "200": 69935
+            },
+            "errorDistribution": {}
+          },
+          "round": 2
+        },
+        {
+          "upstream": 0,
+          "redis_keys_added": 0,
+          "oha": {
+            "summary": {
+              "successRate": 1.0,
+              "total": 5.006967565,
+              "slowest": 0.04126482,
+              "fastest": 0.002338316,
+              "average": 0.004478967832639952,
+              "requestsPerSec": 13872.8679781252,
+              "totalData": 3056284,
+              "sizePerRequest": 44,
+              "sizePerSec": 610406.1910375088
+            },
+            "latencyPercentiles": {
+              "p10": 0.003634808,
+              "p25": 0.003840626,
+              "p50": 0.004193822,
+              "p75": 0.004578254,
+              "p90": 0.005518608,
+              "p95": 0.005867344,
+              "p99": 0.009392403,
+              "p99.9": 0.035649165,
+              "p99.99": 0.040583008
+            },
+            "statusCodeDistribution": {
+              "200": 69461
+            },
+            "errorDistribution": {}
+          },
+          "round": 3
+        }
+      ]
+    },
+    {
+      "protocol": "https2",
+      "workers": 1,
+      "scenario": "warm",
+      "implementation": "rust",
+      "samples": [
+        {
+          "upstream": 0,
+          "redis_keys_added": 0,
+          "oha": {
+            "summary": {
+              "successRate": 1.0,
+              "total": 5.004026778,
+              "slowest": 0.050184303,
+              "fastest": 0.000392989,
+              "average": 0.0016516294327496776,
+              "requestsPerSec": 38474.41441489424,
+              "totalData": 8471188,
+              "sizePerRequest": 44,
+              "sizePerSec": 1692874.2342553467
+            },
+            "latencyPercentiles": {
+              "p10": 0.001381396,
+              "p25": 0.001543359,
+              "p50": 0.001653275,
+              "p75": 0.001761235,
+              "p90": 0.001885359,
+              "p95": 0.001977582,
+              "p99": 0.002228826,
+              "p99.9": 0.00255602,
+              "p99.99": 0.047722442
+            },
+            "statusCodeDistribution": {
+              "200": 192527
+            },
+            "errorDistribution": {}
+          },
+          "round": 1
+        },
+        {
+          "upstream": 0,
+          "redis_keys_added": 0,
+          "oha": {
+            "summary": {
+              "successRate": 1.0,
+              "total": 5.004032915,
+              "slowest": 0.049750766,
+              "fastest": 0.000357949,
+              "average": 0.0016292943198013873,
+              "requestsPerSec": 38918.40907285479,
+              "totalData": 8568956,
+              "sizePerRequest": 44,
+              "sizePerSec": 1712409.9992056107
+            },
+            "latencyPercentiles": {
+              "p10": 0.001341903,
+              "p25": 0.001507086,
+              "p50": 0.001630508,
+              "p75": 0.001747253,
+              "p90": 0.001891153,
+              "p95": 0.001995845,
+              "p99": 0.002234857,
+              "p99.9": 0.002686729,
+              "p99.99": 0.047188627
+            },
+            "statusCodeDistribution": {
+              "200": 194749
+            },
+            "errorDistribution": {}
+          },
+          "round": 2
+        },
+        {
+          "upstream": 0,
+          "redis_keys_added": 0,
+          "oha": {
+            "summary": {
+              "successRate": 1.0,
+              "total": 5.003316671,
+              "slowest": 0.04928382,
+              "fastest": 0.000316994,
+              "average": 0.0014601208261561336,
+              "requestsPerSec": 43205.540287497824,
+              "totalData": 9511524,
+              "sizePerRequest": 44,
+              "sizePerSec": 1901043.7726499042
+            },
+            "latencyPercentiles": {
+              "p10": 0.001198347,
+              "p25": 0.001344754,
+              "p50": 0.001467223,
+              "p75": 0.001564558,
+              "p90": 0.001684854,
+              "p95": 0.001760809,
+              "p99": 0.001937831,
+              "p99.9": 0.002241917,
+              "p99.99": 0.047121533
+            },
+            "statusCodeDistribution": {
+              "200": 216171
+            },
+            "errorDistribution": {}
+          },
+          "round": 3
+        }
+      ]
+    },
+    {
+      "protocol": "https2",
+      "workers": 4,
+      "scenario": "forward",
+      "implementation": "javascript",
+      "samples": [
+        {
+          "upstream": 118199,
+          "redis_keys_added": 0,
+          "oha": {
+            "summary": {
+              "successRate": 1.0,
+              "total": 5.004295898,
+              "slowest": 0.066854225,
+              "fastest": 0.000431484,
+              "average": 0.0026810802360256666,
+              "requestsPerSec": 23619.5066017657,
+              "totalData": 5909950,
+              "sizePerRequest": 50,
+              "sizePerSec": 1180975.330088285
+            },
+            "latencyPercentiles": {
+              "p10": 0.001614677,
+              "p25": 0.00186149,
+              "p50": 0.002428145,
+              "p75": 0.003122972,
+              "p90": 0.004267987,
+              "p95": 0.004455617,
+              "p99": 0.006155567,
+              "p99.9": 0.01353435,
+              "p99.99": 0.05596023
+            },
+            "statusCodeDistribution": {
+              "200": 118199
+            },
+            "errorDistribution": {}
+          },
+          "round": 1
+        },
+        {
+          "upstream": 106544,
+          "redis_keys_added": 0,
+          "oha": {
+            "summary": {
+              "successRate": 1.0,
+              "total": 5.007761375,
+              "slowest": 0.026948625,
+              "fastest": 0.00052104,
+              "average": 0.0029854958737047434,
+              "requestsPerSec": 21275.7741476849,
+              "totalData": 5327200,
+              "sizePerRequest": 50,
+              "sizePerSec": 1063788.707384245
+            },
+            "latencyPercentiles": {
+              "p10": 0.002031871,
+              "p25": 0.002280663,
+              "p50": 0.002807022,
+              "p75": 0.003319459,
+              "p90": 0.003876523,
+              "p95": 0.004717949,
+              "p99": 0.007548499,
+              "p99.9": 0.015857221,
+              "p99.99": 0.026362967
+            },
+            "statusCodeDistribution": {
+              "200": 106544
+            },
+            "errorDistribution": {}
+          },
+          "round": 2
+        },
+        {
+          "upstream": 123245,
+          "redis_keys_added": 0,
+          "oha": {
+            "summary": {
+              "successRate": 1.0,
+              "total": 5.004369895,
+              "slowest": 0.027280026,
+              "fastest": 0.000418506,
+              "average": 0.0025745286971317585,
+              "requestsPerSec": 24627.47610306292,
+              "totalData": 6162250,
+              "sizePerRequest": 50,
+              "sizePerSec": 1231373.8051531462
+            },
+            "latencyPercentiles": {
+              "p10": 0.001861996,
+              "p25": 0.00207227,
+              "p50": 0.002417974,
+              "p75": 0.002903859,
+              "p90": 0.003577563,
+              "p95": 0.00374407,
+              "p99": 0.004895303,
+              "p99.9": 0.007022138,
+              "p99.99": 0.025322139
+            },
+            "statusCodeDistribution": {
+              "200": 123245
+            },
+            "errorDistribution": {}
+          },
+          "round": 3
+        }
+      ]
+    },
+    {
+      "protocol": "https2",
+      "workers": 4,
+      "scenario": "forward",
+      "implementation": "rust",
+      "samples": [
+        {
+          "upstream": 302837,
+          "redis_keys_added": 0,
+          "oha": {
+            "summary": {
+              "successRate": 1.0,
+              "total": 5.003408318,
+              "slowest": 0.058263456,
+              "fastest": 0.000107947,
+              "average": 0.0010476219762578368,
+              "requestsPerSec": 60526.14153246887,
+              "totalData": 15141850,
+              "sizePerRequest": 50,
+              "sizePerSec": 3026307.0766234435
+            },
+            "latencyPercentiles": {
+              "p10": 0.000702419,
+              "p25": 0.0008628,
+              "p50": 0.001041396,
+              "p75": 0.001220385,
+              "p90": 0.001385971,
+              "p95": 0.001488291,
+              "p99": 0.001687203,
+              "p99.9": 0.00196896,
+              "p99.99": 0.011940846
+            },
+            "statusCodeDistribution": {
+              "200": 302837
+            },
+            "errorDistribution": {}
+          },
+          "round": 1
+        },
+        {
+          "upstream": 288713,
+          "redis_keys_added": 0,
+          "oha": {
+            "summary": {
+              "successRate": 1.0,
+              "total": 5.003334951,
+              "slowest": 0.060788405,
+              "fastest": 9.6879e-05,
+              "average": 0.0010937224176742998,
+              "requestsPerSec": 57704.111922847755,
+              "totalData": 14435650,
+              "sizePerRequest": 50,
+              "sizePerSec": 2885205.596142388
+            },
+            "latencyPercentiles": {
+              "p10": 0.000725091,
+              "p25": 0.000887291,
+              "p50": 0.001070265,
+              "p75": 0.001254113,
+              "p90": 0.00142663,
+              "p95": 0.001534118,
+              "p99": 0.001742956,
+              "p99.9": 0.002043092,
+              "p99.99": 0.059972605
+            },
+            "statusCodeDistribution": {
+              "200": 288713
+            },
+            "errorDistribution": {}
+          },
+          "round": 2
+        },
+        {
+          "upstream": 293364,
+          "redis_keys_added": 0,
+          "oha": {
+            "summary": {
+              "successRate": 1.0,
+              "total": 5.003446133,
+              "slowest": 0.070115085,
+              "fastest": 0.000107006,
+              "average": 0.0010815311714559585,
+              "requestsPerSec": 58632.38899788111,
+              "totalData": 14668200,
+              "sizePerRequest": 50,
+              "sizePerSec": 2931619.4498940557
+            },
+            "latencyPercentiles": {
+              "p10": 0.0007181,
+              "p25": 0.000881439,
+              "p50": 0.001062269,
+              "p75": 0.001244352,
+              "p90": 0.001412423,
+              "p95": 0.001517312,
+              "p99": 0.001712948,
+              "p99.9": 0.001984512,
+              "p99.99": 0.069187099
+            },
+            "statusCodeDistribution": {
+              "200": 293364
+            },
+            "errorDistribution": {}
+          },
+          "round": 3
+        }
+      ]
+    },
+    {
+      "protocol": "https2",
+      "workers": 4,
+      "scenario": "miss",
+      "implementation": "javascript",
+      "samples": [
+        {
+          "upstream": 66857,
+          "redis_keys_added": 66857,
+          "oha": {
+            "summary": {
+              "successRate": 1.0,
+              "total": 5.009736207,
+              "slowest": 0.038657919,
+              "fastest": 0.001746231,
+              "average": 0.00472986810567334,
+              "requestsPerSec": 13345.41325880235,
+              "totalData": 5214846,
+              "sizePerRequest": 78,
+              "sizePerSec": 1040942.2341865833
+            },
+            "latencyPercentiles": {
+              "p10": 0.00335041,
+              "p25": 0.003767563,
+              "p50": 0.004417271,
+              "p75": 0.005224658,
+              "p90": 0.006155376,
+              "p95": 0.007171629,
+              "p99": 0.011188718,
+              "p99.9": 0.026742696,
+              "p99.99": 0.035218225
+            },
+            "statusCodeDistribution": {
+              "200": 66857
+            },
+            "errorDistribution": {}
+          },
+          "round": 1
+        },
+        {
+          "upstream": 75753,
+          "redis_keys_added": 75753,
+          "oha": {
+            "summary": {
+              "successRate": 1.0,
+              "total": 5.004837177,
+              "slowest": 0.043637651,
+              "fastest": 0.001271588,
+              "average": 0.004189885475532334,
+              "requestsPerSec": 15135.956939443908,
+              "totalData": 5908734,
+              "sizePerRequest": 78,
+              "sizePerSec": 1180604.6412766248
+            },
+            "latencyPercentiles": {
+              "p10": 0.003161011,
+              "p25": 0.003494006,
+              "p50": 0.004025861,
+              "p75": 0.004600356,
+              "p90": 0.005169357,
+              "p95": 0.005921058,
+              "p99": 0.007712192,
+              "p99.9": 0.028879077,
+              "p99.99": 0.042623971
+            },
+            "statusCodeDistribution": {
+              "200": 75753
+            },
+            "errorDistribution": {}
+          },
+          "round": 2
+        },
+        {
+          "upstream": 70265,
+          "redis_keys_added": 70265,
+          "oha": {
+            "summary": {
+              "successRate": 1.0,
+              "total": 5.010236578,
+              "slowest": 0.057643677,
+              "fastest": 0.001536735,
+              "average": 0.004481755504988294,
+              "requestsPerSec": 14024.287856692104,
+              "totalData": 5480670,
+              "sizePerRequest": 78,
+              "sizePerSec": 1093894.4528219842
+            },
+            "latencyPercentiles": {
+              "p10": 0.003310701,
+              "p25": 0.003666695,
+              "p50": 0.004219224,
+              "p75": 0.004819405,
+              "p90": 0.005596603,
+              "p95": 0.006590687,
+              "p99": 0.00917409,
+              "p99.9": 0.042419467,
+              "p99.99": 0.057085171
+            },
+            "statusCodeDistribution": {
+              "200": 70265
+            },
+            "errorDistribution": {}
+          },
+          "round": 3
+        }
+      ]
+    },
+    {
+      "protocol": "https2",
+      "workers": 4,
+      "scenario": "miss",
+      "implementation": "rust",
+      "samples": [
+        {
+          "upstream": 153517,
+          "redis_keys_added": 153517,
+          "oha": {
+            "summary": {
+              "successRate": 1.0,
+              "total": 5.004123095,
+              "slowest": 0.13512277,
+              "fastest": 0.000827983,
+              "average": 0.0020524178602695283,
+              "requestsPerSec": 30678.10225399741,
+              "totalData": 11974326,
+              "sizePerRequest": 78,
+              "sizePerSec": 2392891.975811798
+            },
+            "latencyPercentiles": {
+              "p10": 0.001664131,
+              "p25": 0.001800681,
+              "p50": 0.001963861,
+              "p75": 0.002162722,
+              "p90": 0.002416533,
+              "p95": 0.002631416,
+              "p99": 0.003127527,
+              "p99.9": 0.003948662,
+              "p99.99": 0.123818446
+            },
+            "statusCodeDistribution": {
+              "200": 153517
+            },
+            "errorDistribution": {}
+          },
+          "round": 1
+        },
+        {
+          "upstream": 158894,
+          "redis_keys_added": 158894,
+          "oha": {
+            "summary": {
+              "successRate": 1.0,
+              "total": 5.003370411,
+              "slowest": 0.004824195,
+              "fastest": 0.001003963,
+              "average": 0.0019913505731305146,
+              "requestsPerSec": 31757.392906723173,
+              "totalData": 12393732,
+              "sizePerRequest": 78,
+              "sizePerSec": 2477076.6467244076
+            },
+            "latencyPercentiles": {
+              "p10": 0.001668505,
+              "p25": 0.001797995,
+              "p50": 0.001950107,
+              "p75": 0.002126804,
+              "p90": 0.002336988,
+              "p95": 0.002530287,
+              "p99": 0.003099028,
+              "p99.9": 0.003774083,
+              "p99.99": 0.004289645
+            },
+            "statusCodeDistribution": {
+              "200": 158894
+            },
+            "errorDistribution": {}
+          },
+          "round": 2
+        },
+        {
+          "upstream": 150966,
+          "redis_keys_added": 150966,
+          "oha": {
+            "summary": {
+              "successRate": 1.0,
+              "total": 5.003594149,
+              "slowest": 0.049431114,
+              "fastest": 0.00079662,
+              "average": 0.0020969047472874833,
+              "requestsPerSec": 30171.511818194027,
+              "totalData": 11775348,
+              "sizePerRequest": 78,
+              "sizePerSec": 2353377.921819134
+            },
+            "latencyPercentiles": {
+              "p10": 0.001736129,
+              "p25": 0.001883885,
+              "p50": 0.002054178,
+              "p75": 0.002251365,
+              "p90": 0.002484226,
+              "p95": 0.002675128,
+              "p99": 0.003173244,
+              "p99.9": 0.003858625,
+              "p99.99": 0.044547044
+            },
+            "statusCodeDistribution": {
+              "200": 150966
+            },
+            "errorDistribution": {}
+          },
+          "round": 3
+        }
+      ]
+    },
+    {
+      "protocol": "https2",
+      "workers": 4,
+      "scenario": "warm",
+      "implementation": "javascript",
+      "samples": [
+        {
+          "upstream": 0,
+          "redis_keys_added": 0,
+          "oha": {
+            "summary": {
+              "successRate": 1.0,
+              "total": 5.0035813,
+              "slowest": 0.04142878,
+              "fastest": 0.000423007,
+              "average": 0.0018777594805667675,
+              "requestsPerSec": 33711.85354777787,
+              "totalData": 7421920,
+              "sizePerRequest": 44,
+              "sizePerSec": 1483321.5561022263
+            },
+            "latencyPercentiles": {
+              "p10": 0.001301057,
+              "p25": 0.001484563,
+              "p50": 0.001755187,
+              "p75": 0.002040915,
+              "p90": 0.002494684,
+              "p95": 0.002822192,
+              "p99": 0.004196732,
+              "p99.9": 0.010962889,
+              "p99.99": 0.038308591
+            },
+            "statusCodeDistribution": {
+              "200": 168680
+            },
+            "errorDistribution": {}
+          },
+          "round": 1
+        },
+        {
+          "upstream": 0,
+          "redis_keys_added": 0,
+          "oha": {
+            "summary": {
+              "successRate": 1.0,
+              "total": 5.00917389,
+              "slowest": 0.036768862,
+              "fastest": 0.000508468,
+              "average": 0.0019348893246755724,
+              "requestsPerSec": 32735.138288441412,
+              "totalData": 7214944,
+              "sizePerRequest": 44,
+              "sizePerSec": 1440346.084691422
+            },
+            "latencyPercentiles": {
+              "p10": 0.001330496,
+              "p25": 0.001498657,
+              "p50": 0.001811026,
+              "p75": 0.002120241,
+              "p90": 0.002628181,
+              "p95": 0.003012848,
+              "p99": 0.004297313,
+              "p99.9": 0.007572736,
+              "p99.99": 0.036475468
+            },
+            "statusCodeDistribution": {
+              "200": 163976
+            },
+            "errorDistribution": {}
+          },
+          "round": 2
+        },
+        {
+          "upstream": 0,
+          "redis_keys_added": 0,
+          "oha": {
+            "summary": {
+              "successRate": 1.0,
+              "total": 5.004273754,
+              "slowest": 0.035634544,
+              "fastest": 0.000517587,
+              "average": 0.001998971410967818,
+              "requestsPerSec": 31640.155551730037,
+              "totalData": 6966784,
+              "sizePerRequest": 44,
+              "sizePerSec": 1392166.8442761216
+            },
+            "latencyPercentiles": {
+              "p10": 0.001408247,
+              "p25": 0.001549144,
+              "p50": 0.001826623,
+              "p75": 0.002151248,
+              "p90": 0.00257856,
+              "p95": 0.00334276,
+              "p99": 0.004946422,
+              "p99.9": 0.014617871,
+              "p99.99": 0.029436523
+            },
+            "statusCodeDistribution": {
+              "200": 158336
+            },
+            "errorDistribution": {}
+          },
+          "round": 3
+        }
+      ]
+    },
+    {
+      "protocol": "https2",
+      "workers": 4,
+      "scenario": "warm",
+      "implementation": "rust",
+      "samples": [
+        {
+          "upstream": 0,
+          "redis_keys_added": 0,
+          "oha": {
+            "summary": {
+              "successRate": 1.0,
+              "total": 5.003314966,
+              "slowest": 0.059279886,
+              "fastest": 0.000404637,
+              "average": 0.0010356871181830237,
+              "requestsPerSec": 61090.0976806504,
+              "totalData": 13448732,
+              "sizePerRequest": 44,
+              "sizePerSec": 2687964.2979486175
+            },
+            "latencyPercentiles": {
+              "p10": 0.000760094,
+              "p25": 0.000855177,
+              "p50": 0.000984214,
+              "p75": 0.001173713,
+              "p90": 0.001383356,
+              "p95": 0.001516458,
+              "p99": 0.001764589,
+              "p99.9": 0.00206958,
+              "p99.99": 0.002401977
+            },
+            "statusCodeDistribution": {
+              "200": 305653
+            },
+            "errorDistribution": {}
+          },
+          "round": 1
+        },
+        {
+          "upstream": 0,
+          "redis_keys_added": 0,
+          "oha": {
+            "summary": {
+              "successRate": 1.0,
+              "total": 5.003644659,
+              "slowest": 0.053694044,
+              "fastest": 0.000387463,
+              "average": 0.0010130044161095596,
+              "requestsPerSec": 62595.57209695934,
+              "totalData": 13781064,
+              "sizePerRequest": 44,
+              "sizePerSec": 2754205.172266211
+            },
+            "latencyPercentiles": {
+              "p10": 0.000769879,
+              "p25": 0.000862535,
+              "p50": 0.000976812,
+              "p75": 0.001127943,
+              "p90": 0.00129975,
+              "p95": 0.001418536,
+              "p99": 0.001668518,
+              "p99.9": 0.001996364,
+              "p99.99": 0.002371363
+            },
+            "statusCodeDistribution": {
+              "200": 313206
+            },
+            "errorDistribution": {}
+          },
+          "round": 2
+        },
+        {
+          "upstream": 0,
+          "redis_keys_added": 0,
+          "oha": {
+            "summary": {
+              "successRate": 1.0,
+              "total": 5.003386915,
+              "slowest": 0.058681244,
+              "fastest": 0.000392955,
+              "average": 0.0011364212620941557,
+              "requestsPerSec": 55803.19986106851,
+              "totalData": 12285020,
+              "sizePerRequest": 44,
+              "sizePerSec": 2455340.7938870145
+            },
+            "latencyPercentiles": {
+              "p10": 0.000821762,
+              "p25": 0.000933955,
+              "p50": 0.001087852,
+              "p75": 0.001295627,
+              "p90": 0.001514667,
+              "p95": 0.001653538,
+              "p99": 0.001928844,
+              "p99.9": 0.002311517,
+              "p99.99": 0.007239237
+            },
+            "statusCodeDistribution": {
+              "200": 279205
+            },
+            "errorDistribution": {}
+          },
+          "round": 3
+        }
+      ]
+    }
+  ],
+  "environment": {
+    "provider": "AWS EC2",
+    "region": "eu-west-3",
+    "instance_type": "c7i.2xlarge",
+    "redis_instance_type": "c7i.xlarge",
+    "ami": "ami-0d9d5c4b0aebd812f",
+    "machine": [
+      {
+        "field": "Architecture:",
+        "data": "x86_64"
+      },
+      {
+        "field": "CPU op-mode(s):",
+        "data": "32-bit, 64-bit"
+      },
+      {
+        "field": "Address sizes:",
+        "data": "46 bits physical, 48 bits virtual"
+      },
+      {
+        "field": "Byte Order:",
+        "data": "Little Endian"
+      },
+      {
+        "field": "CPU(s):",
+        "data": "8"
+      },
+      {
+        "field": "On-line CPU(s) list:",
+        "data": "0-7"
+      },
+      {
+        "field": "Vendor ID:",
+        "data": "GenuineIntel"
+      },
+      {
+        "field": "BIOS Vendor ID:",
+        "data": "Intel(R) Corporation"
+      },
+      {
+        "field": "Model name:",
+        "data": "Intel(R) Xeon(R) Platinum 8488C"
+      },
+      {
+        "field": "BIOS Model name:",
+        "data": "Intel(R) Xeon(R) Platinum 8488C"
+      },
+      {
+        "field": "CPU family:",
+        "data": "6"
+      },
+      {
+        "field": "Model:",
+        "data": "143"
+      },
+      {
+        "field": "Thread(s) per core:",
+        "data": "2"
+      },
+      {
+        "field": "Core(s) per socket:",
+        "data": "4"
+      },
+      {
+        "field": "Socket(s):",
+        "data": "1"
+      },
+      {
+        "field": "Stepping:",
+        "data": "8"
+      },
+      {
+        "field": "BogoMIPS:",
+        "data": "4800.00"
+      },
+      {
+        "field": "Flags:",
+        "data": "fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc arch_perfmon rep_good nopl xtopology nonstop_tsc cpuid aperfmperf tsc_known_freq pni pclmulqdq monitor ssse3 fma cx16 pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch cpuid_fault ssbd ibrs ibpb stibp ibrs_enhanced fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx_vnni avx512_bf16 wbnoinvd ida arat avx512vbmi umip pku ospke waitpkg avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg tme avx512_vpopcntdq rdpid cldemote movdiri movdir64b md_clear serialize amx_bf16 avx512_fp16 amx_tile amx_int8 flush_l1d arch_capabilities"
+      },
+      {
+        "field": "Hypervisor vendor:",
+        "data": "KVM"
+      },
+      {
+        "field": "Virtualization type:",
+        "data": "full"
+      },
+      {
+        "field": "L1d cache:",
+        "data": "192 KiB (4 instances)"
+      },
+      {
+        "field": "L1i cache:",
+        "data": "128 KiB (4 instances)"
+      },
+      {
+        "field": "L2 cache:",
+        "data": "8 MiB (4 instances)"
+      },
+      {
+        "field": "L3 cache:",
+        "data": "105 MiB (1 instance)"
+      },
+      {
+        "field": "NUMA node(s):",
+        "data": "1"
+      },
+      {
+        "field": "NUMA node0 CPU(s):",
+        "data": "0-7"
+      },
+      {
+        "field": "Vulnerability Gather data sampling:",
+        "data": "Not affected"
+      },
+      {
+        "field": "Vulnerability Ghostwrite:",
+        "data": "Not affected"
+      },
+      {
+        "field": "Vulnerability Indirect target selection:",
+        "data": "Not affected"
+      },
+      {
+        "field": "Vulnerability Itlb multihit:",
+        "data": "Not affected"
+      },
+      {
+        "field": "Vulnerability L1tf:",
+        "data": "Not affected"
+      },
+      {
+        "field": "Vulnerability Mds:",
+        "data": "Not affected"
+      },
+      {
+        "field": "Vulnerability Meltdown:",
+        "data": "Not affected"
+      },
+      {
+        "field": "Vulnerability Mmio stale data:",
+        "data": "Not affected"
+      },
+      {
+        "field": "Vulnerability Old microcode:",
+        "data": "Not affected"
+      },
+      {
+        "field": "Vulnerability Reg file data sampling:",
+        "data": "Not affected"
+      },
+      {
+        "field": "Vulnerability Retbleed:",
+        "data": "Not affected"
+      },
+      {
+        "field": "Vulnerability Spec rstack overflow:",
+        "data": "Not affected"
+      },
+      {
+        "field": "Vulnerability Spec store bypass:",
+        "data": "Mitigation; Speculative Store Bypass disabled via prctl"
+      },
+      {
+        "field": "Vulnerability Spectre v1:",
+        "data": "Mitigation; usercopy/swapgs barriers and __user pointer sanitization"
+      },
+      {
+        "field": "Vulnerability Spectre v2:",
+        "data": "Mitigation; Enhanced / Automatic IBRS; IBPB conditional; PBRSB-eIBRS SW sequence; BHI BHI_DIS_S"
+      },
+      {
+        "field": "Vulnerability Srbds:",
+        "data": "Not affected"
+      },
+      {
+        "field": "Vulnerability Tsa:",
+        "data": "Not affected"
+      },
+      {
+        "field": "Vulnerability Tsx async abort:",
+        "data": "Not affected"
+      },
+      {
+        "field": "Vulnerability Vmscape:",
+        "data": "Not affected"
+      }
+    ],
+    "memory_kib": 16081232,
+    "kernel": "Linux 6.18.62-127.179.amzn2023.x86_64",
+    "redis_network": "Separate EC2 instance on the same subnet using private TCP",
+    "http_origin": "Loopback HTTP/1.1 mock on the Speedis host",
+    "load_generator": "Loopback oha on the Speedis host",
+    "redis_image": "redis:8.4.3-alpine",
+    "whole_run_cpu_steal_ticks": 16,
+    "whole_run_cpu_ticks": 595724,
+    "redis_image_digest": "sha256:bfed799f71d327f607dddd55adaf63b7a80f25d0329d209080241ca292adcfdc"
+  },
+  "rust_build": {
+    "git_commit": "d60bdff489f2fb07ca6c8ed11fecb4e5fe6c6fe7",
+    "command": "RUSTFLAGS='-C target-cpu=native' cargo build --release --locked --bins",
+    "cargo_fingerprint_rustflags": {
+      "speedis": [
+        "-C",
+        "target-cpu=native"
+      ],
+      "speedis-mocks": [
+        "-C",
+        "target-cpu=native"
+      ]
+    },
+    "binaries": {
+      "speedis": {
+        "sha256": "a4cc28a7bcfe6199f4acf66dc47bfcd7fb0788b3e3aaf49722a9f17fd5e11608",
+        "format": "ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 3.2.0, BuildID[sha1]=0495bd27cf206321e5fbb389d2eb505ffe8ecad7, not stripped"
+      },
+      "speedis-mocks": {
+        "sha256": "eaea93f84f47e42997f84c33b1a59d08efd6babdb6622ca1231d159126e62bfa",
+        "format": "ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 3.2.0, BuildID[sha1]=735ee7ba04869f23e7a80d0cf3a9996e382ec968, not stripped"
+      }
+    }
+  }
+}

@@ -4,6 +4,10 @@ The harness builds the Rust release binaries, extracts the exact JavaScript base
 
 The baseline is Speedis 2.6.1 at [`e7a522a`](https://github.com/fcenedes/speedis/commit/e7a522a92516ec9a5a7edf99b3733564b3559458) on `dev`. The benchmark uses the same traffic routes, cache settings, and metrics in both versions. Each proxy runs on the host. The worker setting maps to Node cluster processes or Tokio worker threads.
 
+## Two-host AWS run
+
+Run Speedis and RedisJSON on separate EC2 instances and test HTTP/1.1, HTTPS with HTTP/1.1, and HTTPS with HTTP/2. The Speedis VM compiles the Rust release binaries for its own CPU. [Terraform instructions](./aws/README.md) · [AWS benchmark results](./aws/results-2026-11-27.md)
+
 ## Run locally
 
 Install Rust, OpenSSL development headers, Python 3, Docker, Node 26 with npm, and [oha](https://github.com/hatoo/oha). Run from the clone.
